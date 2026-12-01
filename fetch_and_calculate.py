@@ -391,6 +391,8 @@ def fetch_all_market_data():
             price = get_etf_current_price(ticker_obj, info)
             if price is None and ticker_symbol in ETF_HOLDINGS_CONFIG:
                 price = _extract_positive_number(ETF_HOLDINGS_CONFIG[ticker_symbol].get("fallback_price"))
+                if price is not None:
+                    print(f"[ETF] {ticker_symbol} 無法取得即時股價，改用基準備援價 {price}")
 
             raw_items[ticker_symbol] = {
                 "price": price,
@@ -410,6 +412,7 @@ def fetch_all_market_data():
             time.sleep(0.5)
 
     results = []
+    stock_by_yf_ticker = {}
 
     for ticker_symbol in TICKERS:
         if ticker_symbol in ETF_HOLDINGS_CONFIG:
@@ -426,8 +429,9 @@ def fetch_all_market_data():
             info, price, sector
         )
 
-        results.append({
+        item_obj = {
             "symbol": get_clean_symbol(ticker_symbol),
+            "raw_ticker": ticker_symbol,
             "name": get_display_name(info, ticker_symbol),
             "sector": sector,
             "current_price": round(price, 2),
@@ -436,22 +440,16 @@ def fetch_all_market_data():
             "confidence": confidence,
             "models": models,
             "models_used": models_used_str
-        })
+        }
+        results.append(item_obj)
+        stock_by_yf_ticker[ticker_symbol] = item_obj
 
-    stock_by_yf_ticker = {}
-    for item in results:
-        matched_key = None
-        for k in TICKERS:
-            if get_clean_symbol(k) == item["symbol"] and k not in ETF_HOLDINGS_CONFIG:
-                matched_key = k
-                break
-        if matched_key:
-            stock_by_yf_ticker[matched_key] = item
-
+    etf_items = []
     for etf_ticker, cfg in ETF_HOLDINGS_CONFIG.items():
         etf_entry = raw_items.get(etf_ticker, {})
         etf_price = etf_entry.get("price")
         if etf_price is None or etf_price <= 0:
+            print(f"[ETF] 跳過 {etf_ticker}：無有效價格")
             continue
 
         holdings = cfg.get("holdings", [])
@@ -476,7 +474,7 @@ def fetch_all_market_data():
             etf_upside = round(((etf_fair_value - etf_price) / etf_price) * 100.0, 2)
             denom = total_weight if total_weight > 0 else 100.0
             cov_pct = round((covered_weight / denom) * 100.0, 1)
-            models_used_report = f"成分股加權（覆蓋 {cov_pct}%，{matched_count}/{len(holdings)} 檔）"
+            models_used_report = f"成分股加權 ({matched_count}/{len(holdings)}檔, 覆蓋{cov_pct}%)"
             confidence = "高" if cov_pct >= 70 else ("中" if cov_pct >= 40 else "低")
         else:
             etf_fair_value = round(etf_price, 2)
@@ -484,10 +482,14 @@ def fetch_all_market_data():
             models_used_report = "成分股加權（尚無成分股資料，以現價為基準）"
             confidence = "低"
 
-        results.append({
+        print(f"[ETF] 完成 {etf_ticker} ({cfg['name']})：現價={round(etf_price, 2)}, 公允價={etf_fair_value}, 潛在報酬={etf_upside}%")
+
+        etf_items.append({
             "symbol": cfg["symbol"],
+            "raw_ticker": etf_ticker,
             "name": cfg["name"],
             "sector": cfg["sector"],
+            "is_etf": True,
             "current_price": round(etf_price, 2),
             "fair_value": etf_fair_value,
             "upside_percent": etf_upside,
@@ -496,26 +498,20 @@ def fetch_all_market_data():
             "models_used": models_used_report
         })
 
-    return results
+    return etf_items + results
 
 
 def save_output(data):
-    payload = {
-        "updated_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
-        "count": len(data),
-        "items": data
-    }
-
-    output_paths = ["data.json"]
+    output_paths = ["valuation_data.json"]
     if os.path.isdir("docs"):
-        output_paths.append(os.path.join("docs", "data.json"))
+        output_paths.append(os.path.join("docs", "valuation_data.json"))
 
     for path in output_paths:
         parent = os.path.dirname(path)
         if parent:
             os.makedirs(parent, exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
-            json.dump(payload, f, ensure_ascii=False, indent=2)
+            json.dump(data, f, ensure_ascii=False, indent=2)
         print(f"[INFO] Wrote {len(data)} items to {path}")
 
 
