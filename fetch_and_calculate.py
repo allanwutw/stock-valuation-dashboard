@@ -1,6 +1,7 @@
 import yfinance as yf
 import json
 import os
+import time
 
 TW_NAME_MAP = {
     "2330.TW": "台積電", "2317.TW": "鴻海", "2454.TW": "聯發科", "2308.TW": "台達電", "2881.TW": "富邦金",
@@ -54,6 +55,7 @@ ETF_HOLDINGS_CONFIG = {
         "symbol": "009815",
         "name": "大華美國MAG7+",
         "sector": "ETF - 美股科技",
+        "fallback_price": 10.0,  # 若 Yahoo Finance 尚未收錄新掛牌價格時的基準備援價
         "holdings": [
             ("AAPL", 16.55), ("NVDA", 12.66), ("MSFT", 12.04), ("GOOGL", 9.79), ("AMZN", 8.30),
             ("TSM", 5.44), ("TSLA", 4.87), ("META", 4.69), ("AVGO", 4.59), ("MU", 2.50),
@@ -111,9 +113,8 @@ ETF_HOLDINGS_CONFIG = {
     }
 }
 
-# 自動從所有 ETF 成分股提取美股代號，並與核心美股清單合併（避免漏抓成分股）
 US_BASE_TICKERS = [
-    "AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA", 
+    "AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA",
     "BRK-B", "UNH", "JNJ", "JPM", "V", "XOM", "PG", "MA",
     "COST", "HD", "AVGO", "LLY", "NFLX", "AMD", "ABBV", "CRM",
     "BAC", "CVX", "MRK", "PEP", "ADBE", "TMO", "ACN",
@@ -131,6 +132,7 @@ ETF_COMP_TICKERS = [
 
 TICKERS = list(dict.fromkeys(list(TW_NAME_MAP.keys()) + US_BASE_TICKERS + ETF_COMP_TICKERS))
 
+
 def _extract_positive_number(val):
     try:
         if val is None or isinstance(val, bool):
@@ -141,6 +143,7 @@ def _extract_positive_number(val):
     except Exception:
         pass
     return None
+
 
 def get_etf_current_price(etf, info=None):
     """多層備援取得 ETF 現價：info -> fast_info -> 歷史收盤價"""
@@ -164,7 +167,7 @@ def get_etf_current_price(etf, info=None):
     except Exception:
         pass
 
-    # 3. 近 10 日歷史收盤價
+    # 3. 近 1 個月歷史收盤價
     for period in ("5d", "10d", "1mo"):
         try:
             hist = etf.history(period=period)
@@ -179,33 +182,15 @@ def get_etf_current_price(etf, info=None):
 
     return None
 
-def calculate_dcf(fcf, growth_rate, wacc=0.09, years=5, terminal_growth=0.02):
-    if not fcf or fcf <= 0:
-        return None
-    pv_sum = 0
-    curr_fcf = fcf
-    for t in range(1, years + 1):
-        curr_fcf *= (1 + min(growth_rate, 0.12))
-        pv_sum += curr_fcf / ((1 + wacc) ** t)
-    
-    terminal_val = (curr_fcf * (1 + terminal_growth)) / (wacc - terminal_growth)
-    pv_terminal = terminal_val / ((1 + wacc) ** years)
-    return round(pv_sum + pv_terminal, 2)
 
-def calculate_ddm(dividend, growth_rate=0.03, required_return=0.08):
-    if not dividend or dividend <= 0 or required_return <= growth_rate:
-        return None
-    d1 = dividend * (1 + growth_rate)
-    return round(d1 / (required_return - growth_rate), 2)
+def map_sector(info, ticker_symbol):
+    if ticker_symbol in ("2881.TW", "2882.TW", "2891.TW", "2886.TW", "5880.TW", "2884.TW", "5871.TW",
+                         "2880.TW", "2883.TW", "2885.TW", "2887.TW", "2892.TW", "5876.TW", "2890.TW",
+                         "BRK-B", "JPM", "V", "MA", "BAC"):
+        return "金融保險"
 
-def analyze_stock(ticker_symbol):
-    stock = yf.Ticker(ticker_symbol)
-    info = stock.info or {}
-    
-    current_price = info.get('currentPrice') or info.get('regularMarketPrice', 0)
-    if not current_price or current_price <= 0:
-        raise ValueError("無效的當前股價")
+    raw_sector = (info.get("sector") or "").lower()
+    raw_industry = (info.get("industry") or "").lower()
 
-    eps = info.get('trailingEps', 0) or 0
-    forward_eps = info.get('forwardEps', eps) or eps
-    pe_ratio = info.get('trailingPE', 15) or 15
+    if "technology" in raw_sector or "semiconductor" in raw_industry or ticker_symbol.endswith(".TW") and ticker_symbol in (
+        "2330.TW", "2317.TW", "2454.TW", "2308.TW", "3711.TW",
