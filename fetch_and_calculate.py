@@ -51,7 +51,7 @@ ETF_HOLDINGS_CONFIG = {
             ("AMAT", 1.1), ("AMGN", 1.1), ("BKNG", 1.0), ("MU", 0.9), ("LRCX", 0.8)
         ]
     },
-    "009815.TW": {
+    "009815.TWO": {
         "symbol": "009815",
         "name": "大華美國MAG7+",
         "sector": "ETF - 美股科技",
