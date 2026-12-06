@@ -45,8 +45,8 @@
     "sector": "ETF - 半導體",
     "is_etf": true,
     "current_price": 69.45,
-    "fair_value": 80.99,
-    "upside_percent": 16.62,
+    "fair_value": 80.98,
+    "upside_percent": 16.6,
     "confidence": "高",
     "models": {},
     "models_used": "成分股加權 (20/20檔, 覆蓋100.0%)"
@@ -58,8 +58,8 @@
     "sector": "ETF - 美股大盤",
     "is_etf": true,
     "current_price": 85.71,
-    "fair_value": 87.8,
-    "upside_percent": 2.44,
+    "fair_value": 87.82,
+    "upside_percent": 2.46,
     "confidence": "高",
     "models": {},
     "models_used": "成分股加權 (25/25檔, 覆蓋100.0%)"
@@ -84,8 +84,8 @@
     "sector": "ETF - 半導體",
     "is_etf": true,
     "current_price": 137.6,
-    "fair_value": 160.1,
-    "upside_percent": 16.35,
+    "fair_value": 160.08,
+    "upside_percent": 16.34,
     "confidence": "高",
     "models": {},
     "models_used": "成分股加權 (20/20檔, 覆蓋100.0%)"
@@ -1445,13 +1445,13 @@
     "name": "Mastercard Incorporated",
     "sector": "金融保險",
     "current_price": 668.06,
-    "fair_value": 519.59,
-    "upside_percent": -22.22,
+    "fair_value": 520.36,
+    "upside_percent": -22.11,
     "confidence": "中",
     "models": {
       "pe_multiples": 301.09,
       "dcf_5yr": 530.27,
-      "analyst_target": 727.41
+      "analyst_target": 729.71
     },
     "models_used": "PE / DCF / 分析師目標"
   },
@@ -1461,13 +1461,13 @@
     "name": "Costco Wholesale Corporation",
     "sector": "消費與零售",
     "current_price": 1105.04,
-    "fair_value": 967.03,
-    "upside_percent": -12.49,
+    "fair_value": 968.87,
+    "upside_percent": -12.32,
     "confidence": "中",
     "models": {
-      "pe_multiples": 576.38,
+      "pe_multiples": 576.32,
       "ev_sales": 1229.13,
-      "analyst_target": 1095.58
+      "analyst_target": 1101.17
     },
     "models_used": "PE / PS / 分析師目標"
   },
@@ -1572,14 +1572,14 @@
     "name": "Salesforce, Inc.",
     "sector": "半導體與科技",
     "current_price": 180.23,
-    "fair_value": 252.04,
-    "upside_percent": 39.84,
+    "fair_value": 254.94,
+    "upside_percent": 41.45,
     "confidence": "高",
     "models": {
       "pe_multiples": 384.78,
       "pb_multiples": 195.85,
-      "ev_sales": 172.21,
-      "analyst_target": 255.31
+      "ev_sales": 184.56,
+      "analyst_target": 254.55
     },
     "models_used": "PE / PB / PS / 分析師目標"
   },
@@ -1641,7 +1641,7 @@
     "name": "Pepsico, Inc.",
     "sector": "消費與零售",
     "current_price": 138.17,
-    "fair_value": 163.7,
+    "fair_value": 163.71,
     "upside_percent": 18.48,
     "confidence": "高",
     "models": {
@@ -1650,7 +1650,7 @@
       "dcf_5yr": 178.77,
       "ddm_model": 253.38,
       "ev_sales": 129.45,
-      "analyst_target": 141.27
+      "analyst_target": 141.36
     },
     "models_used": "PE / PB / DCF / DDM / PS / 分析師目標"
   },
@@ -1676,14 +1676,14 @@
     "name": "Thermo Fisher Scientific Inc",
     "sector": "醫療保健",
     "current_price": 705.92,
-    "fair_value": 572.01,
-    "upside_percent": -18.97,
+    "fair_value": 572.5,
+    "upside_percent": -18.9,
     "confidence": "高",
     "models": {
       "pe_multiples": 611.3,
       "pb_multiples": 591.19,
       "dcf_5yr": 330.45,
-      "analyst_target": 755.12
+      "analyst_target": 757.05
     },
     "models_used": "PE / PB / DCF / 分析師目標"
   },
@@ -1693,8 +1693,8 @@
     "name": "Accenture plc",
     "sector": "半導體與科技",
     "current_price": 256.63,
-    "fair_value": 343.2,
-    "upside_percent": 33.73,
+    "fair_value": 343.65,
+    "upside_percent": 33.91,
     "confidence": "高",
     "models": {
       "pe_multiples": 381.28,
@@ -1702,7 +1702,7 @@
       "dcf_5yr": 498.68,
       "ddm_model": 292.75,
       "ev_sales": 423.92,
-      "analyst_target": 239.96
+      "analyst_target": 242.64
     },
     "models_used": "PE / PB / DCF / DDM / PS / 分析師目標"
   },
@@ -1833,8 +1833,8 @@
     "name": "Verizon Communications Inc.",
     "sector": "電訊與公用",
     "current_price": 48.45,
-    "fair_value": 64.26,
-    "upside_percent": 32.63,
+    "fair_value": 64.28,
+    "upside_percent": 32.67,
     "confidence": "高",
     "models": {
       "pe_multiples": 84.9,
@@ -1842,7 +1842,7 @@
       "dcf_5yr": 67.78,
       "ddm_model": 66.64,
       "ev_sales": 59.89,
-      "analyst_target": 50.1
+      "analyst_target": 50.23
     },
     "models_used": "PE / PB / DCF / DDM / PS / 分析師目標"
   },
@@ -1940,15 +1940,15 @@
     "name": "ServiceNow, Inc.",
     "sector": "半導體與科技",
     "current_price": 84.46,
-    "fair_value": 86.62,
-    "upside_percent": 2.56,
+    "fair_value": 86.44,
+    "upside_percent": 2.34,
     "confidence": "高",
     "models": {
       "pe_multiples": 115.32,
       "pb_multiples": 53.0,
       "dcf_5yr": 58.37,
       "ev_sales": 52.17,
-      "analyst_target": 154.23
+      "analyst_target": 153.36
     },
     "models_used": "PE / PB / DCF / PS / 分析師目標"
   },
@@ -1993,15 +1993,15 @@
     "name": "T-Mobile US, Inc.",
     "sector": "電訊與公用",
     "current_price": 168.17,
-    "fair_value": 184.79,
-    "upside_percent": 9.88,
+    "fair_value": 184.35,
+    "upside_percent": 9.62,
     "confidence": "高",
     "models": {
       "pe_multiples": 228.09,
       "pb_multiples": 116.55,
       "ddm_model": 200.3,
       "ev_sales": 154.82,
-      "analyst_target": 224.2
+      "analyst_target": 222.0
     },
     "models_used": "PE / PB / DDM / PS / 分析師目標"
   },
@@ -2157,13 +2157,13 @@
     "name": "Marvell Technology, Inc.",
     "sector": "半導體與科技",
     "current_price": 151.91,
-    "fair_value": 185.46,
-    "upside_percent": 22.09,
+    "fair_value": 184.98,
+    "upside_percent": 21.77,
     "confidence": "中",
     "models": {
       "pe_multiples": 207.68,
       "pb_multiples": 91.2,
-      "analyst_target": 257.49
+      "analyst_target": 256.05
     },
     "models_used": "PE / PB / 分析師目標"
   },
@@ -2173,8 +2173,8 @@
     "name": "NXP Semiconductors N.V.",
     "sector": "半導體與科技",
     "current_price": 268.6,
-    "fair_value": 292.5,
-    "upside_percent": 8.9,
+    "fair_value": 292.43,
+    "upside_percent": 8.87,
     "confidence": "高",
     "models": {
       "pe_multiples": 440.17,
@@ -2182,7 +2182,7 @@
       "dcf_5yr": 447.03,
       "ddm_model": 173.77,
       "ev_sales": 191.3,
-      "analyst_target": 301.34
+      "analyst_target": 300.89
     },
     "models_used": "PE / PB / DCF / DDM / PS / 分析師目標"
   },
@@ -2291,11 +2291,11 @@
     "name": "Palo Alto Networks, Inc.",
     "sector": "半導體與科技",
     "current_price": 466.61,
-    "fair_value": 415.13,
-    "upside_percent": -11.03,
+    "fair_value": 416.48,
+    "upside_percent": -10.74,
     "confidence": "低",
     "models": {
-      "analyst_target": 415.13
+      "analyst_target": 416.48
     },
     "models_used": "分析師目標"
   },
@@ -2305,11 +2305,11 @@
     "name": "CrowdStrike Holdings, Inc.",
     "sector": "半導體與科技",
     "current_price": 267.31,
-    "fair_value": 250.83,
-    "upside_percent": -6.17,
+    "fair_value": 251.27,
+    "upside_percent": -6.0,
     "confidence": "低",
     "models": {
-      "analyst_target": 250.83
+      "analyst_target": 251.27
     },
     "models_used": "分析師目標"
   },
