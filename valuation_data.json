@@ -6,8 +6,8 @@
     "sector": "ETF - 市值型",
     "is_etf": true,
     "current_price": 86.15,
-    "fair_value": 94.54,
-    "upside_percent": 9.74,
+    "fair_value": 94.55,
+    "upside_percent": 9.75,
     "confidence": "高",
     "models": {},
     "models_used": "成分股加權 (50/50檔, 覆蓋100.0%)"
@@ -45,8 +45,8 @@
     "sector": "ETF - 半導體",
     "is_etf": true,
     "current_price": 63.55,
-    "fair_value": 77.88,
-    "upside_percent": 22.55,
+    "fair_value": 77.87,
+    "upside_percent": 22.53,
     "confidence": "高",
     "models": {},
     "models_used": "成分股加權 (20/20檔, 覆蓋100.0%)"
@@ -58,8 +58,8 @@
     "sector": "ETF - 美股大盤",
     "is_etf": true,
     "current_price": 82.69,
-    "fair_value": 87.54,
-    "upside_percent": 5.87,
+    "fair_value": 87.53,
+    "upside_percent": 5.85,
     "confidence": "高",
     "models": {},
     "models_used": "成分股加權 (25/25檔, 覆蓋100.0%)"
@@ -71,8 +71,8 @@
     "sector": "ETF - 美股科技",
     "is_etf": true,
     "current_price": 263.72,
-    "fair_value": 289.34,
-    "upside_percent": 9.71,
+    "fair_value": 289.27,
+    "upside_percent": 9.69,
     "confidence": "高",
     "models": {},
     "models_used": "成分股加權 (25/25檔, 覆蓋100.0%)"
@@ -84,8 +84,8 @@
     "sector": "ETF - 半導體",
     "is_etf": true,
     "current_price": 133.75,
-    "fair_value": 163.35,
-    "upside_percent": 22.13,
+    "fair_value": 163.33,
+    "upside_percent": 22.12,
     "confidence": "高",
     "models": {},
     "models_used": "成分股加權 (20/20檔, 覆蓋100.0%)"
@@ -163,12 +163,12 @@
     "name": "富邦金",
     "sector": "金融保險",
     "current_price": 118.5,
-    "fair_value": 114.33,
-    "upside_percent": -3.52,
+    "fair_value": 114.75,
+    "upside_percent": -3.16,
     "confidence": "高",
     "models": {
-      "pe_multiples": 133.9,
-      "pb_multiples": 120.63,
+      "pe_multiples": 128.92,
+      "pb_multiples": 127.69,
       "ddm_model": 57.23,
       "ev_sales": 119.51,
       "analyst_target": 140.38
@@ -199,11 +199,11 @@
     "name": "中華電",
     "sector": "電訊與公用",
     "current_price": 168.5,
-    "fair_value": 147.19,
-    "upside_percent": -12.65,
+    "fair_value": 147.28,
+    "upside_percent": -12.59,
     "confidence": "高",
     "models": {
-      "pe_multiples": 87.85,
+      "pe_multiples": 88.3,
       "pb_multiples": 107.25,
       "dcf_5yr": 171.61,
       "ddm_model": 222.56,
@@ -235,11 +235,11 @@
     "name": "日月光投控",
     "sector": "半導體與科技",
     "current_price": 490.0,
-    "fair_value": 590.01,
-    "upside_percent": 20.41,
+    "fair_value": 591.31,
+    "upside_percent": 20.68,
     "confidence": "高",
     "models": {
-      "pe_multiples": 807.97,
+      "pe_multiples": 814.45,
       "pb_multiples": 402.21,
       "ddm_model": 281.62,
       "ev_sales": 628.57,
@@ -922,8 +922,8 @@
     "name": "聯電",
     "sector": "半導體與科技",
     "current_price": 83.4,
-    "fair_value": 121.65,
-    "upside_percent": 45.86,
+    "fair_value": 121.64,
+    "upside_percent": 45.85,
     "confidence": "高",
     "models": {
       "pe_multiples": 175.24,
@@ -931,7 +931,7 @@
       "dcf_5yr": 71.14,
       "ddm_model": 105.48,
       "ev_sales": 74.56,
-      "analyst_target": 145.75
+      "analyst_target": 145.71
     },
     "models_used": "PE / PB / DCF / DDM / PS / 分析師目標"
   },
@@ -1311,11 +1311,11 @@
     "name": "Tesla, Inc.",
     "sector": "消費與零售",
     "current_price": 349.17,
-    "fair_value": 409.74,
-    "upside_percent": 17.35,
+    "fair_value": 408.23,
+    "upside_percent": 16.91,
     "confidence": "低",
     "models": {
-      "analyst_target": 409.74
+      "analyst_target": 408.23
     },
     "models_used": "分析師目標"
   },
@@ -1458,12 +1458,12 @@
     "name": "Costco Wholesale Corporation",
     "sector": "消費與零售",
     "current_price": 1048.88,
-    "fair_value": 1046.32,
+    "fair_value": 1046.33,
     "upside_percent": -0.24,
     "confidence": "高",
     "models": {
       "pe_multiples": 576.32,
-      "dcf_5yr": 1236.39,
+      "dcf_5yr": 1236.42,
       "ev_sales": 1263.52,
       "analyst_target": 1109.06
     },
@@ -1710,11 +1710,11 @@
     "name": "McDonald's Corporation",
     "sector": "消費與零售",
     "current_price": 283.78,
-    "fair_value": 275.88,
+    "fair_value": 275.89,
     "upside_percent": -2.78,
     "confidence": "高",
     "models": {
-      "pe_multiples": 313.77,
+      "pe_multiples": 313.82,
       "dcf_5yr": 163.71,
       "ddm_model": 328.07,
       "analyst_target": 297.97
@@ -2056,14 +2056,14 @@
     "name": "Micron Technology, Inc.",
     "sector": "半導體與科技",
     "current_price": 756.75,
-    "fair_value": 766.78,
-    "upside_percent": 1.33,
+    "fair_value": 764.0,
+    "upside_percent": 0.96,
     "confidence": "高",
     "models": {
       "pb_multiples": 513.87,
       "dcf_5yr": 707.93,
       "ev_sales": 413.63,
-      "analyst_target": 1431.69
+      "analyst_target": 1420.58
     },
     "models_used": "PB / DCF / PS / 分析師目標"
   },
@@ -2303,11 +2303,11 @@
     "name": "CrowdStrike Holdings, Inc.",
     "sector": "半導體與科技",
     "current_price": 231.4,
-    "fair_value": 254.99,
-    "upside_percent": 10.19,
+    "fair_value": 256.24,
+    "upside_percent": 10.73,
     "confidence": "低",
     "models": {
-      "analyst_target": 254.99
+      "analyst_target": 256.24
     },
     "models_used": "分析師目標"
   },
