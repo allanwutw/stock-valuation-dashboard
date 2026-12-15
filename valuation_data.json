@@ -5,9 +5,9 @@
     "name": "元大台灣50",
     "sector": "ETF - 市值型",
     "is_etf": true,
-    "current_price": 87.05,
-    "fair_value": 95.09,
-    "upside_percent": 9.24,
+    "current_price": 85.0,
+    "fair_value": 93.92,
+    "upside_percent": 10.49,
     "confidence": "高",
     "models": {},
     "models_used": "成分股加權 (50/50檔, 覆蓋100.0%)"
@@ -18,9 +18,9 @@
     "name": "中信NASDAQ",
     "sector": "ETF - 美股科技",
     "is_etf": true,
-    "current_price": 12.15,
-    "fair_value": 13.32,
-    "upside_percent": 9.63,
+    "current_price": 12.04,
+    "fair_value": 13.29,
+    "upside_percent": 10.38,
     "confidence": "高",
     "models": {},
     "models_used": "成分股加權 (25/25檔, 覆蓋100.0%)"
@@ -31,9 +31,9 @@
     "name": "大華美國MAG7+",
     "sector": "ETF - 美股科技",
     "is_etf": true,
-    "current_price": 10.4,
-    "fair_value": 11.47,
-    "upside_percent": 10.29,
+    "current_price": 10.25,
+    "fair_value": 11.42,
+    "upside_percent": 11.41,
     "confidence": "高",
     "models": {},
     "models_used": "成分股加權 (30/30檔, 覆蓋100.0%)"
@@ -44,9 +44,9 @@
     "name": "國泰費城半導體",
     "sector": "ETF - 半導體",
     "is_etf": true,
-    "current_price": 66.7,
-    "fair_value": 81.69,
-    "upside_percent": 22.47,
+    "current_price": 65.75,
+    "fair_value": 81.14,
+    "upside_percent": 23.41,
     "confidence": "高",
     "models": {},
     "models_used": "成分股加權 (20/20檔, 覆蓋100.0%)"
@@ -57,9 +57,9 @@
     "name": "SPDR S&P 500 迷你 ETF",
     "sector": "ETF - 美股大盤",
     "is_etf": true,
-    "current_price": 82.69,
-    "fair_value": 87.52,
-    "upside_percent": 5.84,
+    "current_price": 81.42,
+    "fair_value": 87.06,
+    "upside_percent": 6.93,
     "confidence": "高",
     "models": {},
     "models_used": "成分股加權 (25/25檔, 覆蓋100.0%)"
@@ -70,9 +70,9 @@
     "name": "Invesco NASDAQ 100",
     "sector": "ETF - 美股科技",
     "is_etf": true,
-    "current_price": 263.72,
-    "fair_value": 289.13,
-    "upside_percent": 9.64,
+    "current_price": 260.41,
+    "fair_value": 287.41,
+    "upside_percent": 10.37,
     "confidence": "高",
     "models": {},
     "models_used": "成分股加權 (25/25檔, 覆蓋100.0%)"
@@ -83,9 +83,9 @@
     "name": "iShares 半導體 ETF",
     "sector": "ETF - 半導體",
     "is_etf": true,
-    "current_price": 133.75,
-    "fair_value": 163.27,
-    "upside_percent": 22.07,
+    "current_price": 130.03,
+    "fair_value": 160.12,
+    "upside_percent": 23.14,
     "confidence": "高",
     "models": {},
     "models_used": "成分股加權 (20/20檔, 覆蓋100.0%)"
@@ -95,9 +95,9 @@
     "raw_ticker": "2330.TW",
     "name": "台積電",
     "sector": "半導體與科技",
-    "current_price": 2050.0,
+    "current_price": 2000.0,
     "fair_value": 2074.11,
-    "upside_percent": 1.18,
+    "upside_percent": 3.71,
     "confidence": "高",
     "models": {
       "pe_multiples": 3598.87,
@@ -113,9 +113,9 @@
     "raw_ticker": "2317.TW",
     "name": "鴻海",
     "sector": "半導體與科技",
-    "current_price": 209.0,
+    "current_price": 206.0,
     "fair_value": 323.89,
-    "upside_percent": 54.97,
+    "upside_percent": 57.23,
     "confidence": "中",
     "models": {
       "ddm_model": 306.88,
@@ -128,9 +128,9 @@
     "raw_ticker": "2454.TW",
     "name": "聯發科",
     "sector": "半導體與科技",
-    "current_price": 3450.0,
+    "current_price": 3355.0,
     "fair_value": 4037.23,
-    "upside_percent": 17.02,
+    "upside_percent": 20.33,
     "confidence": "中",
     "models": {
       "pe_multiples": 3712.04,
@@ -144,12 +144,12 @@
     "raw_ticker": "2308.TW",
     "name": "台達電",
     "sector": "半導體與科技",
-    "current_price": 940.0,
-    "fair_value": 774.25,
-    "upside_percent": -17.63,
+    "current_price": 919.0,
+    "fair_value": 773.77,
+    "upside_percent": -15.8,
     "confidence": "高",
     "models": {
-      "pe_multiples": 1442.82,
+      "pe_multiples": 1440.41,
       "pb_multiples": 514.5,
       "dcf_5yr": 472.55,
       "ddm_model": 496.48,
@@ -162,9 +162,9 @@
     "raw_ticker": "2881.TW",
     "name": "富邦金",
     "sector": "金融保險",
-    "current_price": 120.5,
+    "current_price": 117.5,
     "fair_value": 114.91,
-    "upside_percent": -4.64,
+    "upside_percent": -2.2,
     "confidence": "高",
     "models": {
       "pe_multiples": 128.92,
@@ -180,12 +180,12 @@
     "raw_ticker": "2882.TW",
     "name": "國泰金",
     "sector": "金融保險",
-    "current_price": 93.5,
-    "fair_value": 99.32,
-    "upside_percent": 6.22,
+    "current_price": 90.6,
+    "fair_value": 99.25,
+    "upside_percent": 9.55,
     "confidence": "高",
     "models": {
-      "pe_multiples": 111.5,
+      "pe_multiples": 111.14,
       "pb_multiples": 103.38,
       "ddm_model": 47.13,
       "ev_sales": 113.98,
@@ -198,9 +198,9 @@
     "raw_ticker": "2412.TW",
     "name": "中華電",
     "sector": "電訊與公用",
-    "current_price": 169.0,
+    "current_price": 172.5,
     "fair_value": 147.28,
-    "upside_percent": -12.85,
+    "upside_percent": -14.62,
     "confidence": "高",
     "models": {
       "pe_multiples": 88.3,
@@ -216,9 +216,9 @@
     "raw_ticker": "2891.TW",
     "name": "中信金",
     "sector": "金融保險",
-    "current_price": 57.2,
+    "current_price": 55.3,
     "fair_value": 53.57,
-    "upside_percent": -6.35,
+    "upside_percent": -3.13,
     "confidence": "高",
     "models": {
       "pe_multiples": 57.68,
@@ -234,9 +234,9 @@
     "raw_ticker": "3711.TW",
     "name": "日月光投控",
     "sector": "半導體與科技",
-    "current_price": 504.0,
+    "current_price": 482.5,
     "fair_value": 591.31,
-    "upside_percent": 17.32,
+    "upside_percent": 22.55,
     "confidence": "高",
     "models": {
       "pe_multiples": 814.45,
@@ -252,9 +252,9 @@
     "raw_ticker": "1301.TW",
     "name": "台塑",
     "sector": "傳統與航運",
-    "current_price": 56.1,
+    "current_price": 54.1,
     "fair_value": 58.77,
-    "upside_percent": 4.76,
+    "upside_percent": 8.63,
     "confidence": "中",
     "models": {
       "pe_multiples": 52.75,
@@ -268,9 +268,9 @@
     "raw_ticker": "2002.TW",
     "name": "中鋼",
     "sector": "傳統與航運",
-    "current_price": 17.1,
+    "current_price": 16.95,
     "fair_value": 24.95,
-    "upside_percent": 45.91,
+    "upside_percent": 47.2,
     "confidence": "中",
     "models": {
       "pb_multiples": 29.29,
@@ -283,9 +283,9 @@
     "raw_ticker": "2886.TW",
     "name": "兆豐金",
     "sector": "金融保險",
-    "current_price": 47.1,
+    "current_price": 47.0,
     "fair_value": 49.9,
-    "upside_percent": 5.94,
+    "upside_percent": 6.17,
     "confidence": "高",
     "models": {
       "pe_multiples": 37.72,
@@ -300,9 +300,9 @@
     "raw_ticker": "5880.TW",
     "name": "合庫金",
     "sector": "金融保險",
-    "current_price": 25.35,
+    "current_price": 24.9,
     "fair_value": 27.69,
-    "upside_percent": 9.23,
+    "upside_percent": 11.2,
     "confidence": "中",
     "models": {
       "pe_multiples": 24.18,
@@ -316,9 +316,9 @@
     "raw_ticker": "1216.TW",
     "name": "統一",
     "sector": "消費與零售",
-    "current_price": 78.5,
+    "current_price": 78.4,
     "fair_value": 100.4,
-    "upside_percent": 27.9,
+    "upside_percent": 28.06,
     "confidence": "高",
     "models": {
       "pe_multiples": 107.03,
@@ -352,9 +352,9 @@
     "raw_ticker": "2884.TW",
     "name": "玉山金",
     "sector": "金融保險",
-    "current_price": 38.25,
+    "current_price": 37.6,
     "fair_value": 41.56,
-    "upside_percent": 8.65,
+    "upside_percent": 10.53,
     "confidence": "高",
     "models": {
       "pe_multiples": 36.33,
@@ -369,9 +369,9 @@
     "raw_ticker": "5871.TW",
     "name": "中租-KY",
     "sector": "金融保險",
-    "current_price": 93.6,
+    "current_price": 93.9,
     "fair_value": 125.95,
-    "upside_percent": 34.56,
+    "upside_percent": 34.13,
     "confidence": "高",
     "models": {
       "pe_multiples": 166.09,
@@ -386,9 +386,9 @@
     "raw_ticker": "3034.TW",
     "name": "聯詠",
     "sector": "半導體與科技",
-    "current_price": 438.5,
+    "current_price": 427.0,
     "fair_value": 570.41,
-    "upside_percent": 30.08,
+    "upside_percent": 33.59,
     "confidence": "高",
     "models": {
       "pe_multiples": 832.58,
@@ -404,9 +404,9 @@
     "raw_ticker": "2357.TW",
     "name": "華碩",
     "sector": "半導體與科技",
-    "current_price": 742.0,
+    "current_price": 713.0,
     "fair_value": 1021.54,
-    "upside_percent": 37.67,
+    "upside_percent": 43.27,
     "confidence": "低",
     "models": {
       "analyst_target": 1021.54
@@ -418,9 +418,9 @@
     "raw_ticker": "2382.TW",
     "name": "廣達",
     "sector": "半導體與科技",
-    "current_price": 265.0,
+    "current_price": 258.5,
     "fair_value": 372.23,
-    "upside_percent": 40.46,
+    "upside_percent": 44.0,
     "confidence": "中",
     "models": {
       "pb_multiples": 352.6,
@@ -433,9 +433,9 @@
     "raw_ticker": "3231.TW",
     "name": "緯創",
     "sector": "半導體與科技",
-    "current_price": 146.5,
+    "current_price": 141.0,
     "fair_value": 264.76,
-    "upside_percent": 80.72,
+    "upside_percent": 87.77,
     "confidence": "中",
     "models": {
       "ddm_model": 235.4,
@@ -448,9 +448,9 @@
     "raw_ticker": "2211.TW",
     "name": "長榮鋼",
     "sector": "傳統與航運",
-    "current_price": 70.9,
+    "current_price": 70.0,
     "fair_value": 76.62,
-    "upside_percent": 8.07,
+    "upside_percent": 9.46,
     "confidence": "高",
     "models": {
       "pe_multiples": 68.88,
@@ -466,9 +466,9 @@
     "raw_ticker": "1101.TW",
     "name": "台泥",
     "sector": "傳統與航運",
-    "current_price": 23.5,
+    "current_price": 23.0,
     "fair_value": 28.69,
-    "upside_percent": 22.09,
+    "upside_percent": 24.74,
     "confidence": "高",
     "models": {
       "pe_multiples": 17.25,
@@ -484,9 +484,9 @@
     "raw_ticker": "1227.TW",
     "name": "佳格",
     "sector": "消費與零售",
-    "current_price": 22.8,
+    "current_price": 22.65,
     "fair_value": 18.05,
-    "upside_percent": -20.83,
+    "upside_percent": -20.31,
     "confidence": "低",
     "models": {
       "ddm_model": 18.05
@@ -498,9 +498,9 @@
     "raw_ticker": "1402.TW",
     "name": "遠東新",
     "sector": "消費與零售",
-    "current_price": 25.25,
+    "current_price": 25.05,
     "fair_value": 50.44,
-    "upside_percent": 99.76,
+    "upside_percent": 101.36,
     "confidence": "中",
     "models": {
       "pe_multiples": 47.38,
@@ -513,9 +513,9 @@
     "raw_ticker": "2603.TW",
     "name": "長榮",
     "sector": "傳統與航運",
-    "current_price": 251.5,
+    "current_price": 247.0,
     "fair_value": 379.52,
-    "upside_percent": 50.9,
+    "upside_percent": 53.65,
     "confidence": "高",
     "models": {
       "pe_multiples": 464.13,
@@ -530,15 +530,15 @@
     "raw_ticker": "2609.TW",
     "name": "陽明",
     "sector": "傳統與航運",
-    "current_price": 57.0,
-    "fair_value": 75.56,
-    "upside_percent": 32.56,
+    "current_price": 56.5,
+    "fair_value": 75.84,
+    "upside_percent": 34.23,
     "confidence": "高",
     "models": {
-      "pe_multiples": 52.16,
+      "pe_multiples": 53.45,
       "ddm_model": 85.6,
       "ev_sales": 95.89,
-      "analyst_target": 68.6
+      "analyst_target": 68.4
     },
     "models_used": "PE / DDM / PS / 分析師目標"
   },
@@ -547,12 +547,12 @@
     "raw_ticker": "2615.TW",
     "name": "萬海",
     "sector": "傳統與航運",
-    "current_price": 100.0,
-    "fair_value": 152.03,
-    "upside_percent": 52.03,
+    "current_price": 97.9,
+    "fair_value": 154.5,
+    "upside_percent": 57.81,
     "confidence": "高",
     "models": {
-      "pe_multiples": 178.78,
+      "pe_multiples": 193.62,
       "pb_multiples": 165.49,
       "dcf_5yr": 195.14,
       "ddm_model": 128.4,
@@ -566,9 +566,9 @@
     "raw_ticker": "2880.TW",
     "name": "華南金",
     "sector": "金融保險",
-    "current_price": 41.75,
+    "current_price": 40.35,
     "fair_value": 29.99,
-    "upside_percent": -28.17,
+    "upside_percent": -25.68,
     "confidence": "高",
     "models": {
       "pe_multiples": 32.78,
@@ -583,9 +583,9 @@
     "raw_ticker": "2883.TW",
     "name": "凱基金",
     "sector": "金融保險",
-    "current_price": 27.9,
+    "current_price": 26.95,
     "fair_value": 31.03,
-    "upside_percent": 11.22,
+    "upside_percent": 15.14,
     "confidence": "高",
     "models": {
       "pe_multiples": 36.76,
@@ -602,42 +602,44 @@
     "raw_ticker": "2885.TW",
     "name": "元大金",
     "sector": "金融保險",
-    "current_price": 58.0,
-    "fair_value": 62.13,
-    "upside_percent": 7.12,
+    "current_price": 55.0,
+    "fair_value": 54.83,
+    "upside_percent": -0.31,
     "confidence": "高",
     "models": {
       "pe_multiples": 65.35,
       "pb_multiples": 39.76,
       "ddm_model": 74.04,
+      "ev_sales": 25.64,
       "analyst_target": 69.36
     },
-    "models_used": "PE / PB / DDM / 分析師目標"
+    "models_used": "PE / PB / DDM / PS / 分析師目標"
   },
   {
     "symbol": "2887",
     "raw_ticker": "2887.TW",
     "name": "台新新光金",
     "sector": "金融保險",
-    "current_price": 30.15,
-    "fair_value": 38.0,
-    "upside_percent": 26.04,
-    "confidence": "中",
+    "current_price": 29.25,
+    "fair_value": 32.0,
+    "upside_percent": 9.4,
+    "confidence": "高",
     "models": {
       "pe_multiples": 41.72,
       "pb_multiples": 37.83,
-      "analyst_target": 34.44
+      "ddm_model": 13.47,
+      "analyst_target": 35.0
     },
-    "models_used": "PE / PB / 分析師目標"
+    "models_used": "PE / PB / DDM / 分析師目標"
   },
   {
     "symbol": "2892",
     "raw_ticker": "2892.TW",
     "name": "第一金",
     "sector": "金融保險",
-    "current_price": 35.5,
+    "current_price": 34.25,
     "fair_value": 30.12,
-    "upside_percent": -15.15,
+    "upside_percent": -12.06,
     "confidence": "高",
     "models": {
       "pe_multiples": 31.18,
@@ -652,9 +654,9 @@
     "raw_ticker": "3045.TW",
     "name": "台灣大",
     "sector": "消費與零售",
-    "current_price": 130.0,
-    "fair_value": 159.71,
-    "upside_percent": 22.85,
+    "current_price": 131.0,
+    "fair_value": 159.73,
+    "upside_percent": 21.93,
     "confidence": "高",
     "models": {
       "pe_multiples": 135.83,
@@ -662,7 +664,7 @@
       "dcf_5yr": 221.38,
       "ddm_model": 202.87,
       "ev_sales": 122.25,
-      "analyst_target": 130.67
+      "analyst_target": 130.8
     },
     "models_used": "PE / PB / DCF / DDM / PS / 分析師目標"
   },
@@ -671,9 +673,9 @@
     "raw_ticker": "3702.TW",
     "name": "大聯大",
     "sector": "半導體與科技",
-    "current_price": 80.0,
+    "current_price": 78.7,
     "fair_value": 127.73,
-    "upside_percent": 59.66,
+    "upside_percent": 62.3,
     "confidence": "中",
     "models": {
       "ddm_model": 155.79,
@@ -686,9 +688,9 @@
     "raw_ticker": "4904.TW",
     "name": "遠傳",
     "sector": "電訊與公用",
-    "current_price": 107.0,
+    "current_price": 107.5,
     "fair_value": 84.42,
-    "upside_percent": -21.1,
+    "upside_percent": -21.47,
     "confidence": "高",
     "models": {
       "pe_multiples": 74.39,
@@ -705,9 +707,9 @@
     "raw_ticker": "5876.TW",
     "name": "上海商銀",
     "sector": "金融保險",
-    "current_price": 50.7,
+    "current_price": 49.1,
     "fair_value": 60.17,
-    "upside_percent": 18.68,
+    "upside_percent": 22.55,
     "confidence": "高",
     "models": {
       "pe_multiples": 56.94,
@@ -722,9 +724,9 @@
     "raw_ticker": "6505.TW",
     "name": "台塑化",
     "sector": "電訊與公用",
-    "current_price": 73.1,
+    "current_price": 70.9,
     "fair_value": 103.47,
-    "upside_percent": 41.55,
+    "upside_percent": 45.94,
     "confidence": "高",
     "models": {
       "pe_multiples": 107.42,
@@ -741,9 +743,9 @@
     "raw_ticker": "9910.TW",
     "name": "豐泰",
     "sector": "消費與零售",
-    "current_price": 54.4,
+    "current_price": 53.8,
     "fair_value": 74.67,
-    "upside_percent": 37.26,
+    "upside_percent": 38.79,
     "confidence": "中",
     "models": {
       "pe_multiples": 102.72,
@@ -757,14 +759,14 @@
     "raw_ticker": "2345.TW",
     "name": "智邦",
     "sector": "半導體與科技",
-    "current_price": 1655.0,
-    "fair_value": 2669.75,
-    "upside_percent": 61.31,
+    "current_price": 1585.0,
+    "fair_value": 2659.95,
+    "upside_percent": 67.82,
     "confidence": "中",
     "models": {
-      "pe_multiples": 2816.28,
+      "pe_multiples": 2804.74,
       "ev_sales": 2244.5,
-      "analyst_target": 2948.47
+      "analyst_target": 2930.61
     },
     "models_used": "PE / PS / 分析師目標"
   },
@@ -773,9 +775,9 @@
     "raw_ticker": "2379.TW",
     "name": "瑞昱",
     "sector": "半導體與科技",
-    "current_price": 657.0,
+    "current_price": 629.0,
     "fair_value": 842.95,
-    "upside_percent": 28.3,
+    "upside_percent": 34.01,
     "confidence": "高",
     "models": {
       "pe_multiples": 956.87,
@@ -791,9 +793,9 @@
     "raw_ticker": "3008.TW",
     "name": "大立光",
     "sector": "半導體與科技",
-    "current_price": 3915.0,
+    "current_price": 3875.0,
     "fair_value": 5891.87,
-    "upside_percent": 50.49,
+    "upside_percent": 52.05,
     "confidence": "中",
     "models": {
       "pe_multiples": 4481.85,
@@ -807,9 +809,9 @@
     "raw_ticker": "6669.TW",
     "name": "緯穎",
     "sector": "半導體與科技",
-    "current_price": 1395.0,
+    "current_price": 1370.0,
     "fair_value": 2025.41,
-    "upside_percent": 45.19,
+    "upside_percent": 47.84,
     "confidence": "中",
     "models": {
       "pb_multiples": 1351.46,
@@ -823,24 +825,25 @@
     "raw_ticker": "8046.TW",
     "name": "南電",
     "sector": "半導體與科技",
-    "current_price": 516.0,
-    "fair_value": 313.39,
-    "upside_percent": -39.27,
+    "current_price": 483.5,
+    "fair_value": 286.2,
+    "upside_percent": -40.81,
     "confidence": "中",
     "models": {
       "pb_multiples": 343.53,
+      "dcf_5yr": 231.81,
       "ev_sales": 283.26
     },
-    "models_used": "PB / PS"
+    "models_used": "PB / DCF / PS"
   },
   {
     "symbol": "2408",
     "raw_ticker": "2408.TW",
     "name": "南亞科",
     "sector": "半導體與科技",
-    "current_price": 286.5,
+    "current_price": 278.5,
     "fair_value": 470.73,
-    "upside_percent": 64.3,
+    "upside_percent": 69.02,
     "confidence": "中",
     "models": {
       "pb_multiples": 499.77,
@@ -854,9 +857,9 @@
     "raw_ticker": "3037.TW",
     "name": "欣興",
     "sector": "半導體與科技",
-    "current_price": 605.0,
+    "current_price": 564.0,
     "fair_value": 624.87,
-    "upside_percent": 3.28,
+    "upside_percent": 10.79,
     "confidence": "中",
     "models": {
       "pe_multiples": 1045.37,
@@ -870,14 +873,14 @@
     "raw_ticker": "3661.TW",
     "name": "世芯-KY",
     "sector": "半導體與科技",
-    "current_price": 4040.0,
-    "fair_value": 4535.83,
-    "upside_percent": 12.27,
+    "current_price": 4090.0,
+    "fair_value": 4561.74,
+    "upside_percent": 11.53,
     "confidence": "中",
     "models": {
-      "pe_multiples": 4996.4,
+      "pe_multiples": 4996.47,
       "pb_multiples": 3099.86,
-      "analyst_target": 5511.24
+      "analyst_target": 5588.88
     },
     "models_used": "PE / PB / 分析師目標"
   },
@@ -886,15 +889,15 @@
     "raw_ticker": "6415.TW",
     "name": "矽力-KY",
     "sector": "半導體與科技",
-    "current_price": 299.5,
-    "fair_value": 395.58,
-    "upside_percent": 32.08,
+    "current_price": 286.5,
+    "fair_value": 394.19,
+    "upside_percent": 37.59,
     "confidence": "高",
     "models": {
       "pe_multiples": 385.7,
       "pb_multiples": 450.0,
       "ev_sales": 211.96,
-      "analyst_target": 534.67
+      "analyst_target": 529.11
     },
     "models_used": "PE / PB / PS / 分析師目標"
   },
@@ -903,9 +906,9 @@
     "raw_ticker": "1303.TW",
     "name": "南亞",
     "sector": "半導體與科技",
-    "current_price": 201.5,
+    "current_price": 186.5,
     "fair_value": 268.49,
-    "upside_percent": 33.25,
+    "upside_percent": 43.96,
     "confidence": "中",
     "models": {
       "pb_multiples": 282.32,
@@ -919,42 +922,42 @@
     "raw_ticker": "2303.TW",
     "name": "聯電",
     "sector": "半導體與科技",
-    "current_price": 82.5,
-    "fair_value": 121.64,
-    "upside_percent": 47.44,
+    "current_price": 79.7,
+    "fair_value": 110.92,
+    "upside_percent": 39.17,
     "confidence": "高",
     "models": {
-      "pe_multiples": 175.24,
       "pb_multiples": 157.73,
       "dcf_5yr": 71.14,
       "ddm_model": 105.48,
       "ev_sales": 74.56,
       "analyst_target": 145.71
     },
-    "models_used": "PE / PB / DCF / DDM / PS / 分析師目標"
+    "models_used": "PB / DCF / DDM / PS / 分析師目標"
   },
   {
     "symbol": "2383",
     "raw_ticker": "2383.TW",
     "name": "台光電",
     "sector": "半導體與科技",
-    "current_price": 3660.0,
-    "fair_value": 6748.92,
-    "upside_percent": 84.4,
-    "confidence": "低",
+    "current_price": 3550.0,
+    "fair_value": 4260.3,
+    "upside_percent": 20.01,
+    "confidence": "中",
     "models": {
-      "pe_multiples": 6748.92
+      "pe_multiples": 6897.35,
+      "ev_sales": 1623.25
     },
-    "models_used": "PE"
+    "models_used": "PE / PS"
   },
   {
     "symbol": "3017",
     "raw_ticker": "3017.TW",
     "name": "奇鋐",
     "sector": "半導體與科技",
-    "current_price": 2335.0,
+    "current_price": 2205.0,
     "fair_value": 3035.07,
-    "upside_percent": 29.98,
+    "upside_percent": 37.64,
     "confidence": "高",
     "models": {
       "pe_multiples": 3994.0,
@@ -969,9 +972,9 @@
     "raw_ticker": "2327.TW",
     "name": "國巨*",
     "sector": "半導體與科技",
-    "current_price": 324.0,
+    "current_price": 330.0,
     "fair_value": 290.15,
-    "upside_percent": -10.45,
+    "upside_percent": -12.08,
     "confidence": "高",
     "models": {
       "pb_multiples": 387.48,
@@ -986,9 +989,9 @@
     "raw_ticker": "2890.TW",
     "name": "永豐金",
     "sector": "金融保險",
-    "current_price": 36.8,
+    "current_price": 35.65,
     "fair_value": 37.55,
-    "upside_percent": 2.04,
+    "upside_percent": 5.33,
     "confidence": "高",
     "models": {
       "pe_multiples": 36.37,
@@ -1003,9 +1006,9 @@
     "raw_ticker": "3443.TW",
     "name": "創意",
     "sector": "半導體與科技",
-    "current_price": 5985.0,
+    "current_price": 6005.0,
     "fair_value": 5926.82,
-    "upside_percent": -0.97,
+    "upside_percent": -1.3,
     "confidence": "中",
     "models": {
       "pe_multiples": 3470.94,
@@ -1018,24 +1021,25 @@
     "raw_ticker": "2360.TW",
     "name": "致茂",
     "sector": "半導體與科技",
-    "current_price": 991.0,
-    "fair_value": 1262.65,
-    "upside_percent": 27.41,
+    "current_price": 941.0,
+    "fair_value": 984.99,
+    "upside_percent": 4.67,
     "confidence": "中",
     "models": {
       "pe_multiples": 1691.02,
-      "ddm_model": 834.29
+      "ddm_model": 834.29,
+      "ev_sales": 429.65
     },
-    "models_used": "PE / DDM"
+    "models_used": "PE / DDM / PS"
   },
   {
     "symbol": "2301",
     "raw_ticker": "2301.TW",
     "name": "光寶科",
     "sector": "半導體與科技",
-    "current_price": 194.0,
+    "current_price": 186.0,
     "fair_value": 292.72,
-    "upside_percent": 50.89,
+    "upside_percent": 57.38,
     "confidence": "高",
     "models": {
       "pe_multiples": 368.84,
@@ -1050,9 +1054,9 @@
     "raw_ticker": "3653.TW",
     "name": "健策",
     "sector": "半導體與科技",
-    "current_price": 5025.0,
+    "current_price": 4800.0,
     "fair_value": 6261.41,
-    "upside_percent": 24.61,
+    "upside_percent": 30.45,
     "confidence": "中",
     "models": {
       "pe_multiples": 4560.5,
@@ -1080,9 +1084,9 @@
     "raw_ticker": "2059.TW",
     "name": "川湖",
     "sector": "半導體與科技",
-    "current_price": 5830.0,
+    "current_price": 5540.0,
     "fair_value": 7623.55,
-    "upside_percent": 30.76,
+    "upside_percent": 37.61,
     "confidence": "中",
     "models": {
       "pe_multiples": 11475.74,
@@ -1095,9 +1099,9 @@
     "raw_ticker": "2344.TW",
     "name": "華邦電",
     "sector": "半導體與科技",
-    "current_price": 96.4,
+    "current_price": 93.5,
     "fair_value": 153.28,
-    "upside_percent": 59.0,
+    "upside_percent": 63.94,
     "confidence": "中",
     "models": {
       "pb_multiples": 193.36,
@@ -1111,9 +1115,9 @@
     "raw_ticker": "2368.TW",
     "name": "金像電",
     "sector": "半導體與科技",
-    "current_price": 640.0,
+    "current_price": 623.0,
     "fair_value": 487.73,
-    "upside_percent": -23.79,
+    "upside_percent": -21.71,
     "confidence": "中",
     "models": {
       "pb_multiples": 431.69,
@@ -1127,58 +1131,57 @@
     "raw_ticker": "4958.TW",
     "name": "臻鼎-KY",
     "sector": "半導體與科技",
-    "current_price": 286.5,
-    "fair_value": 383.78,
-    "upside_percent": 33.95,
-    "confidence": "中",
+    "current_price": 269.5,
+    "fair_value": 146.38,
+    "upside_percent": -45.68,
+    "confidence": "低",
     "models": {
-      "pb_multiples": 621.18,
       "ddm_model": 146.38
     },
-    "models_used": "PB / DDM"
+    "models_used": "DDM"
   },
   {
     "symbol": "3665",
     "raw_ticker": "3665.TW",
     "name": "貿聯-KY",
     "sector": "半導體與科技",
-    "current_price": 1315.0,
-    "fair_value": 1609.83,
-    "upside_percent": 22.42,
-    "confidence": "高",
+    "current_price": 1230.0,
+    "fair_value": 1237.56,
+    "upside_percent": 0.61,
+    "confidence": "中",
     "models": {
       "pb_multiples": 1409.94,
       "ddm_model": 659.98,
-      "ev_sales": 1642.77,
-      "analyst_target": 2726.64
+      "ev_sales": 1642.77
     },
-    "models_used": "PB / DDM / PS / 分析師目標"
+    "models_used": "PB / DDM / PS"
   },
   {
     "symbol": "2395",
     "raw_ticker": "2395.TW",
     "name": "研華",
     "sector": "半導體與科技",
-    "current_price": 676.0,
-    "fair_value": 555.06,
-    "upside_percent": -17.89,
+    "current_price": 660.0,
+    "fair_value": 504.59,
+    "upside_percent": -23.55,
     "confidence": "高",
     "models": {
       "pe_multiples": 620.39,
+      "pb_multiples": 302.71,
       "ddm_model": 477.65,
       "ev_sales": 390.94,
       "analyst_target": 731.24
     },
-    "models_used": "PE / DDM / PS / 分析師目標"
+    "models_used": "PE / PB / DDM / PS / 分析師目標"
   },
   {
     "symbol": "2449",
     "raw_ticker": "2449.TW",
     "name": "京元電子",
     "sector": "半導體與科技",
-    "current_price": 159.0,
+    "current_price": 151.0,
     "fair_value": 243.66,
-    "upside_percent": 53.25,
+    "upside_percent": 61.36,
     "confidence": "高",
     "models": {
       "pe_multiples": 325.08,
@@ -1193,9 +1196,9 @@
     "raw_ticker": "7769.TW",
     "name": "鴻勁",
     "sector": "半導體與科技",
-    "current_price": 2685.0,
+    "current_price": 2585.0,
     "fair_value": 3177.15,
-    "upside_percent": 18.33,
+    "upside_percent": 22.91,
     "confidence": "中",
     "models": {
       "pe_multiples": 5273.99,
@@ -1209,14 +1212,14 @@
     "raw_ticker": "AAPL",
     "name": "Apple Inc.",
     "sector": "半導體與科技",
-    "current_price": 338.65,
-    "fair_value": 258.38,
-    "upside_percent": -23.7,
+    "current_price": 328.73,
+    "fair_value": 258.69,
+    "upside_percent": -21.31,
     "confidence": "中",
     "models": {
       "pe_multiples": 253.75,
       "dcf_5yr": 171.98,
-      "analyst_target": 349.41
+      "analyst_target": 350.33
     },
     "models_used": "PE / DCF / 分析師目標"
   },
@@ -1225,9 +1228,9 @@
     "raw_ticker": "MSFT",
     "name": "Microsoft Corporation",
     "sector": "半導體與科技",
-    "current_price": 439.91,
+    "current_price": 427.85,
     "fair_value": 494.7,
-    "upside_percent": 12.45,
+    "upside_percent": 15.62,
     "confidence": "中",
     "models": {
       "pe_multiples": 581.47,
@@ -1241,13 +1244,13 @@
     "raw_ticker": "NVDA",
     "name": "NVIDIA Corporation",
     "sector": "半導體與科技",
-    "current_price": 127.53,
-    "fair_value": 172.78,
-    "upside_percent": 35.48,
+    "current_price": 120.93,
+    "fair_value": 160.46,
+    "upside_percent": 32.69,
     "confidence": "中",
     "models": {
-      "dcf_5yr": 112.97,
-      "analyst_target": 232.59
+      "dcf_5yr": 88.85,
+      "analyst_target": 232.07
     },
     "models_used": "DCF / 分析師目標"
   },
@@ -1256,15 +1259,15 @@
     "raw_ticker": "AMZN",
     "name": "Amazon.com, Inc.",
     "sector": "消費與零售",
-    "current_price": 252.39,
-    "fair_value": 248.83,
-    "upside_percent": -1.41,
+    "current_price": 254.09,
+    "fair_value": 248.96,
+    "upside_percent": -2.02,
     "confidence": "高",
     "models": {
       "pe_multiples": 251.42,
       "pb_multiples": 283.78,
       "ev_sales": 133.46,
-      "analyst_target": 326.65
+      "analyst_target": 327.2
     },
     "models_used": "PE / PB / PS / 分析師目標"
   },
@@ -1273,13 +1276,13 @@
     "raw_ticker": "GOOGL",
     "name": "Alphabet Inc.",
     "sector": "電訊與公用",
-    "current_price": 268.85,
-    "fair_value": 319.34,
-    "upside_percent": 18.78,
+    "current_price": 265.44,
+    "fair_value": 319.43,
+    "upside_percent": 20.34,
     "confidence": "中",
     "models": {
       "pe_multiples": 246.52,
-      "analyst_target": 392.16
+      "analyst_target": 392.34
     },
     "models_used": "PE / 分析師目標"
   },
@@ -1288,9 +1291,9 @@
     "raw_ticker": "META",
     "name": "Meta Platforms, Inc.",
     "sector": "電訊與公用",
-    "current_price": 687.34,
+    "current_price": 669.59,
     "fair_value": 705.92,
-    "upside_percent": 2.7,
+    "upside_percent": 5.43,
     "confidence": "中",
     "models": {
       "pe_multiples": 568.93,
@@ -1303,9 +1306,9 @@
     "raw_ticker": "TSLA",
     "name": "Tesla, Inc.",
     "sector": "消費與零售",
-    "current_price": 349.17,
+    "current_price": 369.26,
     "fair_value": 406.72,
-    "upside_percent": 16.48,
+    "upside_percent": 10.14,
     "confidence": "低",
     "models": {
       "analyst_target": 406.72
@@ -1317,9 +1320,9 @@
     "raw_ticker": "BRK-B",
     "name": "Berkshire Hathaway Inc. New",
     "sector": "金融保險",
-    "current_price": 560.72,
+    "current_price": 554.41,
     "fair_value": 418.28,
-    "upside_percent": -25.4,
+    "upside_percent": -24.55,
     "confidence": "中",
     "models": {
       "pe_multiples": 296.62,
@@ -1333,15 +1336,15 @@
     "raw_ticker": "UNH",
     "name": "UnitedHealth Group Incorporated",
     "sector": "醫療保健",
-    "current_price": 341.69,
-    "fair_value": 455.79,
-    "upside_percent": 33.39,
+    "current_price": 337.82,
+    "fair_value": 455.63,
+    "upside_percent": 34.87,
     "confidence": "高",
     "models": {
       "pe_multiples": 516.09,
       "pb_multiples": 437.93,
       "ddm_model": 397.18,
-      "analyst_target": 471.96
+      "analyst_target": 471.31
     },
     "models_used": "PE / PB / DDM / 分析師目標"
   },
@@ -1350,14 +1353,14 @@
     "raw_ticker": "JNJ",
     "name": "Johnson & Johnson",
     "sector": "醫療保健",
-    "current_price": 258.48,
-    "fair_value": 222.58,
-    "upside_percent": -13.89,
+    "current_price": 255.03,
+    "fair_value": 223.29,
+    "upside_percent": -12.45,
     "confidence": "中",
     "models": {
-      "pe_multiples": 247.59,
+      "pe_multiples": 248.27,
       "pb_multiples": 135.48,
-      "analyst_target": 284.67
+      "analyst_target": 286.12
     },
     "models_used": "PE / PB / 分析師目標"
   },
@@ -1366,9 +1369,9 @@
     "raw_ticker": "JPM",
     "name": "JP Morgan Chase & Co.",
     "sector": "金融保險",
-    "current_price": 302.9,
+    "current_price": 290.58,
     "fair_value": 289.6,
-    "upside_percent": -4.39,
+    "upside_percent": -0.34,
     "confidence": "高",
     "models": {
       "pe_multiples": 333.75,
@@ -1383,9 +1386,9 @@
     "raw_ticker": "V",
     "name": "Visa Inc.",
     "sector": "金融保險",
-    "current_price": 429.4,
+    "current_price": 422.72,
     "fair_value": 338.97,
-    "upside_percent": -21.06,
+    "upside_percent": -19.81,
     "confidence": "中",
     "models": {
       "pe_multiples": 222.83,
@@ -1399,17 +1402,17 @@
     "raw_ticker": "XOM",
     "name": "ExxonMobil Holdings Corporation",
     "sector": "電訊與公用",
-    "current_price": 152.54,
-    "fair_value": 177.64,
-    "upside_percent": 16.45,
+    "current_price": 148.65,
+    "fair_value": 177.66,
+    "upside_percent": 19.52,
     "confidence": "高",
     "models": {
-      "pe_multiples": 196.77,
+      "pe_multiples": 196.74,
       "pb_multiples": 143.35,
       "dcf_5yr": 191.41,
       "ddm_model": 183.18,
       "ev_sales": 166.86,
-      "analyst_target": 184.27
+      "analyst_target": 184.43
     },
     "models_used": "PE / PB / DCF / DDM / PS / 分析師目標"
   },
@@ -1418,12 +1421,12 @@
     "raw_ticker": "PG",
     "name": "Procter & Gamble Company (The)",
     "sector": "消費與零售",
-    "current_price": 173.06,
-    "fair_value": 155.66,
-    "upside_percent": -10.05,
+    "current_price": 172.36,
+    "fair_value": 155.65,
+    "upside_percent": -9.69,
     "confidence": "中",
     "models": {
-      "pe_multiples": 171.16,
+      "pe_multiples": 171.12,
       "pb_multiples": 117.25,
       "analyst_target": 178.57
     },
@@ -1434,14 +1437,14 @@
     "raw_ticker": "MA",
     "name": "Mastercard Incorporated",
     "sector": "金融保險",
-    "current_price": 661.33,
-    "fair_value": 521.19,
-    "upside_percent": -21.19,
+    "current_price": 647.9,
+    "fair_value": 521.61,
+    "upside_percent": -19.49,
     "confidence": "中",
     "models": {
       "pe_multiples": 301.09,
       "dcf_5yr": 530.27,
-      "analyst_target": 732.21
+      "analyst_target": 733.46
     },
     "models_used": "PE / DCF / 分析師目標"
   },
@@ -1450,15 +1453,15 @@
     "raw_ticker": "COST",
     "name": "Costco Wholesale Corporation",
     "sector": "消費與零售",
-    "current_price": 1048.88,
-    "fair_value": 1046.33,
-    "upside_percent": -0.24,
+    "current_price": 1024.07,
+    "fair_value": 1048.43,
+    "upside_percent": 2.38,
     "confidence": "高",
     "models": {
       "pe_multiples": 576.32,
       "dcf_5yr": 1236.42,
       "ev_sales": 1263.52,
-      "analyst_target": 1109.06
+      "analyst_target": 1117.44
     },
     "models_used": "PE / DCF / PS / 分析師目標"
   },
@@ -1467,9 +1470,9 @@
     "raw_ticker": "HD",
     "name": "Home Depot, Inc. (The)",
     "sector": "消費與零售",
-    "current_price": 346.02,
+    "current_price": 334.66,
     "fair_value": 304.48,
-    "upside_percent": -12.01,
+    "upside_percent": -9.02,
     "confidence": "高",
     "models": {
       "pe_multiples": 360.74,
@@ -1484,14 +1487,14 @@
     "raw_ticker": "AVGO",
     "name": "Broadcom Inc.",
     "sector": "半導體與科技",
-    "current_price": 350.8,
-    "fair_value": 476.17,
-    "upside_percent": 35.74,
+    "current_price": 352.18,
+    "fair_value": 475.53,
+    "upside_percent": 35.02,
     "confidence": "中",
     "models": {
       "pe_multiples": 737.46,
       "dcf_5yr": 187.07,
-      "analyst_target": 503.98
+      "analyst_target": 502.07
     },
     "models_used": "PE / DCF / 分析師目標"
   },
@@ -1500,13 +1503,13 @@
     "raw_ticker": "LLY",
     "name": "Eli Lilly and Company",
     "sector": "醫療保健",
-    "current_price": 1374.86,
-    "fair_value": 1315.24,
-    "upside_percent": -4.34,
+    "current_price": 1350.51,
+    "fair_value": 1325.68,
+    "upside_percent": -1.84,
     "confidence": "中",
     "models": {
-      "pe_multiples": 1120.88,
-      "analyst_target": 1509.59
+      "pe_multiples": 1123.13,
+      "analyst_target": 1528.23
     },
     "models_used": "PE / 分析師目標"
   },
@@ -1515,13 +1518,13 @@
     "raw_ticker": "NFLX",
     "name": "Netflix, Inc.",
     "sector": "電訊與公用",
-    "current_price": 61.89,
-    "fair_value": 71.97,
-    "upside_percent": 16.29,
+    "current_price": 58.16,
+    "fair_value": 71.91,
+    "upside_percent": 23.64,
     "confidence": "中",
     "models": {
-      "pe_multiples": 60.14,
-      "analyst_target": 83.81
+      "pe_multiples": 60.12,
+      "analyst_target": 83.7
     },
     "models_used": "PE / 分析師目標"
   },
@@ -1530,13 +1533,13 @@
     "raw_ticker": "AMD",
     "name": "Advanced Micro Devices, Inc.",
     "sector": "半導體與科技",
-    "current_price": 420.28,
-    "fair_value": 534.37,
-    "upside_percent": 27.15,
+    "current_price": 409.26,
+    "fair_value": 532.84,
+    "upside_percent": 30.2,
     "confidence": "中",
     "models": {
       "pe_multiples": 422.55,
-      "analyst_target": 646.19
+      "analyst_target": 643.13
     },
     "models_used": "PE / 分析師目標"
   },
@@ -1545,15 +1548,15 @@
     "raw_ticker": "ABBV",
     "name": "AbbVie Inc.",
     "sector": "醫療保健",
-    "current_price": 290.78,
-    "fair_value": 312.13,
-    "upside_percent": 7.34,
+    "current_price": 282.7,
+    "fair_value": 312.25,
+    "upside_percent": 10.45,
     "confidence": "高",
     "models": {
       "pe_multiples": 356.79,
       "dcf_5yr": 275.98,
       "ddm_model": 296.18,
-      "analyst_target": 319.56
+      "analyst_target": 320.07
     },
     "models_used": "PE / DCF / DDM / 分析師目標"
   },
@@ -1562,15 +1565,15 @@
     "raw_ticker": "CRM",
     "name": "Salesforce, Inc.",
     "sector": "半導體與科技",
-    "current_price": 164.55,
-    "fair_value": 181.61,
-    "upside_percent": 10.37,
+    "current_price": 161.68,
+    "fair_value": 181.28,
+    "upside_percent": 12.12,
     "confidence": "高",
     "models": {
       "pb_multiples": 216.14,
       "ddm_model": 75.33,
       "ev_sales": 184.56,
-      "analyst_target": 250.41
+      "analyst_target": 249.08
     },
     "models_used": "PB / DDM / PS / 分析師目標"
   },
@@ -1579,9 +1582,9 @@
     "raw_ticker": "BAC",
     "name": "Bank of America Corporation",
     "sector": "金融保險",
-    "current_price": 45.33,
+    "current_price": 43.87,
     "fair_value": 52.63,
-    "upside_percent": 16.1,
+    "upside_percent": 19.97,
     "confidence": "高",
     "models": {
       "pe_multiples": 67.24,
@@ -1596,9 +1599,9 @@
     "raw_ticker": "CVX",
     "name": "Chevron Corporation",
     "sector": "電訊與公用",
-    "current_price": 198.47,
-    "fair_value": 267.69,
-    "upside_percent": 34.88,
+    "current_price": 194.13,
+    "fair_value": 267.67,
+    "upside_percent": 37.88,
     "confidence": "高",
     "models": {
       "pe_multiples": 263.95,
@@ -1606,7 +1609,7 @@
       "dcf_5yr": 368.07,
       "ddm_model": 304.74,
       "ev_sales": 207.11,
-      "analyst_target": 243.17
+      "analyst_target": 243.08
     },
     "models_used": "PE / PB / DCF / DDM / PS / 分析師目標"
   },
@@ -1615,14 +1618,14 @@
     "raw_ticker": "MRK",
     "name": "Merck & Company, Inc.",
     "sector": "醫療保健",
-    "current_price": 139.17,
-    "fair_value": 143.74,
-    "upside_percent": 3.28,
+    "current_price": 135.33,
+    "fair_value": 143.84,
+    "upside_percent": 6.29,
     "confidence": "中",
     "models": {
       "pe_multiples": 197.23,
       "pb_multiples": 72.8,
-      "analyst_target": 161.18
+      "analyst_target": 161.49
     },
     "models_used": "PE / PB / 分析師目標"
   },
@@ -1631,9 +1634,9 @@
     "raw_ticker": "PEP",
     "name": "Pepsico, Inc.",
     "sector": "消費與零售",
-    "current_price": 133.97,
+    "current_price": 137.51,
     "fair_value": 163.7,
-    "upside_percent": 22.19,
+    "upside_percent": 19.05,
     "confidence": "高",
     "models": {
       "pe_multiples": 197.53,
@@ -1650,14 +1653,14 @@
     "raw_ticker": "ADBE",
     "name": "Adobe Inc.",
     "sector": "半導體與科技",
-    "current_price": 207.89,
-    "fair_value": 199.57,
-    "upside_percent": -4.0,
+    "current_price": 198.0,
+    "fair_value": 198.7,
+    "upside_percent": 0.35,
     "confidence": "中",
     "models": {
       "pb_multiples": 131.98,
       "ev_sales": 233.7,
-      "analyst_target": 233.03
+      "analyst_target": 230.42
     },
     "models_used": "PB / PS / 分析師目標"
   },
@@ -1666,9 +1669,9 @@
     "raw_ticker": "TMO",
     "name": "Thermo Fisher Scientific Inc",
     "sector": "醫療保健",
-    "current_price": 671.34,
+    "current_price": 664.24,
     "fair_value": 573.73,
-    "upside_percent": -14.54,
+    "upside_percent": -13.63,
     "confidence": "高",
     "models": {
       "pe_multiples": 611.3,
@@ -1683,9 +1686,9 @@
     "raw_ticker": "ACN",
     "name": "Accenture plc",
     "sector": "半導體與科技",
-    "current_price": 238.93,
-    "fair_value": 344.21,
-    "upside_percent": 44.06,
+    "current_price": 227.47,
+    "fair_value": 344.18,
+    "upside_percent": 51.31,
     "confidence": "高",
     "models": {
       "pe_multiples": 380.75,
@@ -1693,7 +1696,7 @@
       "dcf_5yr": 498.68,
       "ddm_model": 292.75,
       "ev_sales": 423.92,
-      "analyst_target": 246.56
+      "analyst_target": 246.36
     },
     "models_used": "PE / PB / DCF / DDM / PS / 分析師目標"
   },
@@ -1702,12 +1705,12 @@
     "raw_ticker": "MCD",
     "name": "McDonald's Corporation",
     "sector": "消費與零售",
-    "current_price": 283.78,
-    "fair_value": 275.89,
-    "upside_percent": -2.78,
+    "current_price": 284.48,
+    "fair_value": 275.91,
+    "upside_percent": -3.01,
     "confidence": "高",
     "models": {
-      "pe_multiples": 313.82,
+      "pe_multiples": 313.88,
       "dcf_5yr": 163.71,
       "ddm_model": 328.07,
       "analyst_target": 297.97
@@ -1719,9 +1722,9 @@
     "raw_ticker": "CSCO",
     "name": "Cisco Systems, Inc.",
     "sector": "半導體與科技",
-    "current_price": 117.58,
+    "current_price": 117.91,
     "fair_value": 88.89,
-    "upside_percent": -24.4,
+    "upside_percent": -24.61,
     "confidence": "高",
     "models": {
       "pe_multiples": 145.18,
@@ -1738,15 +1741,15 @@
     "raw_ticker": "ABT",
     "name": "Abbott Laboratories",
     "sector": "醫療保健",
-    "current_price": 104.1,
+    "current_price": 102.66,
     "fair_value": 104.37,
-    "upside_percent": 0.26,
+    "upside_percent": 1.67,
     "confidence": "高",
     "models": {
-      "pe_multiples": 130.47,
+      "pe_multiples": 130.48,
       "pb_multiples": 117.85,
       "ev_sales": 49.92,
-      "analyst_target": 119.25
+      "analyst_target": 119.24
     },
     "models_used": "PE / PB / PS / 分析師目標"
   },
@@ -1755,13 +1758,13 @@
     "raw_ticker": "LIN",
     "name": "Linde plc",
     "sector": "能源與工業",
-    "current_price": 504.56,
-    "fair_value": 454.72,
-    "upside_percent": -9.88,
+    "current_price": 495.86,
+    "fair_value": 455.19,
+    "upside_percent": -8.2,
     "confidence": "中",
     "models": {
       "pe_multiples": 352.24,
-      "analyst_target": 557.2
+      "analyst_target": 558.13
     },
     "models_used": "PE / 分析師目標"
   },
@@ -1770,9 +1773,9 @@
     "raw_ticker": "WMT",
     "name": "Walmart Inc.",
     "sector": "消費與零售",
-    "current_price": 124.17,
+    "current_price": 121.73,
     "fair_value": 110.37,
-    "upside_percent": -11.11,
+    "upside_percent": -9.33,
     "confidence": "高",
     "models": {
       "pe_multiples": 74.25,
@@ -1787,9 +1790,9 @@
     "raw_ticker": "DHR",
     "name": "Danaher Corporation",
     "sector": "醫療保健",
-    "current_price": 222.37,
+    "current_price": 221.44,
     "fair_value": 239.6,
-    "upside_percent": 7.75,
+    "upside_percent": 8.2,
     "confidence": "高",
     "models": {
       "pe_multiples": 204.88,
@@ -1804,17 +1807,17 @@
     "raw_ticker": "DIS",
     "name": "Walt Disney Company (The)",
     "sector": "電訊與公用",
-    "current_price": 131.7,
-    "fair_value": 120.82,
-    "upside_percent": -8.26,
+    "current_price": 131.29,
+    "fair_value": 121.21,
+    "upside_percent": -7.68,
     "confidence": "高",
     "models": {
-      "pe_multiples": 137.29,
+      "pe_multiples": 137.32,
       "pb_multiples": 141.51,
       "dcf_5yr": 120.28,
       "ddm_model": 85.6,
       "ev_sales": 105.03,
-      "analyst_target": 135.21
+      "analyst_target": 137.55
     },
     "models_used": "PE / PB / DCF / DDM / PS / 分析師目標"
   },
@@ -1823,9 +1826,9 @@
     "raw_ticker": "VZ",
     "name": "Verizon Communications Inc.",
     "sector": "電訊與公用",
-    "current_price": 47.93,
-    "fair_value": 64.25,
-    "upside_percent": 34.05,
+    "current_price": 48.05,
+    "fair_value": 64.22,
+    "upside_percent": 33.65,
     "confidence": "高",
     "models": {
       "pe_multiples": 84.95,
@@ -1833,7 +1836,7 @@
       "dcf_5yr": 67.78,
       "ddm_model": 66.64,
       "ev_sales": 59.89,
-      "analyst_target": 50.0
+      "analyst_target": 49.83
     },
     "models_used": "PE / PB / DCF / DDM / PS / 分析師目標"
   },
@@ -1842,15 +1845,15 @@
     "raw_ticker": "INTC",
     "name": "Intel Corporation",
     "sector": "半導體與科技",
-    "current_price": 54.65,
-    "fair_value": 65.98,
-    "upside_percent": 20.73,
+    "current_price": 52.06,
+    "fair_value": 65.87,
+    "upside_percent": 26.53,
     "confidence": "高",
     "models": {
       "pe_multiples": 42.99,
       "pb_multiples": 90.89,
       "ev_sales": 41.35,
-      "analyst_target": 88.71
+      "analyst_target": 88.24
     },
     "models_used": "PE / PB / PS / 分析師目標"
   },
@@ -1859,9 +1862,9 @@
     "raw_ticker": "QCOM",
     "name": "QUALCOMM Incorporated",
     "sector": "半導體與科技",
-    "current_price": 155.65,
+    "current_price": 147.88,
     "fair_value": 165.48,
-    "upside_percent": 6.32,
+    "upside_percent": 11.9,
     "confidence": "高",
     "models": {
       "pe_multiples": 291.43,
@@ -1877,15 +1880,15 @@
     "raw_ticker": "TXN",
     "name": "Texas Instruments Incorporated",
     "sector": "半導體與科技",
-    "current_price": 275.85,
-    "fair_value": 257.3,
-    "upside_percent": -6.72,
+    "current_price": 262.77,
+    "fair_value": 257.13,
+    "upside_percent": -2.15,
     "confidence": "高",
     "models": {
       "pe_multiples": 282.55,
       "dcf_5yr": 144.19,
       "ddm_model": 260.22,
-      "analyst_target": 342.24
+      "analyst_target": 341.55
     },
     "models_used": "PE / DCF / DDM / 分析師目標"
   },
@@ -1894,12 +1897,12 @@
     "raw_ticker": "AMGN",
     "name": "Amgen Inc.",
     "sector": "醫療保健",
-    "current_price": 472.32,
-    "fair_value": 456.72,
-    "upside_percent": -3.3,
+    "current_price": 466.94,
+    "fair_value": 456.75,
+    "upside_percent": -2.18,
     "confidence": "高",
     "models": {
-      "pe_multiples": 553.86,
+      "pe_multiples": 553.97,
       "dcf_5yr": 376.01,
       "ddm_model": 451.97,
       "analyst_target": 445.05
@@ -1911,9 +1914,9 @@
     "raw_ticker": "IBM",
     "name": "International Business Machines",
     "sector": "半導體與科技",
-    "current_price": 275.3,
-    "fair_value": 276.56,
-    "upside_percent": 0.46,
+    "current_price": 263.25,
+    "fair_value": 277.03,
+    "upside_percent": 5.23,
     "confidence": "高",
     "models": {
       "pe_multiples": 318.05,
@@ -1921,7 +1924,7 @@
       "dcf_5yr": 360.43,
       "ddm_model": 289.33,
       "ev_sales": 260.1,
-      "analyst_target": 273.52
+      "analyst_target": 276.35
     },
     "models_used": "PE / PB / DCF / DDM / PS / 分析師目標"
   },
@@ -1930,16 +1933,16 @@
     "raw_ticker": "NOW",
     "name": "ServiceNow, Inc.",
     "sector": "半導體與科技",
-    "current_price": 75.55,
-    "fair_value": 86.29,
-    "upside_percent": 14.22,
+    "current_price": 76.98,
+    "fair_value": 85.84,
+    "upside_percent": 11.51,
     "confidence": "高",
     "models": {
       "pe_multiples": 115.32,
       "pb_multiples": 53.0,
       "dcf_5yr": 58.37,
       "ev_sales": 52.17,
-      "analyst_target": 152.61
+      "analyst_target": 150.32
     },
     "models_used": "PE / PB / DCF / PS / 分析師目標"
   },
@@ -1948,15 +1951,15 @@
     "raw_ticker": "PFE",
     "name": "Pfizer, Inc.",
     "sector": "醫療保健",
-    "current_price": 27.82,
-    "fair_value": 24.44,
-    "upside_percent": -12.15,
+    "current_price": 26.75,
+    "fair_value": 24.42,
+    "upside_percent": -8.71,
     "confidence": "高",
     "models": {
       "dcf_5yr": 24.03,
       "ddm_model": 23.16,
       "ev_sales": 20.11,
-      "analyst_target": 30.45
+      "analyst_target": 30.38
     },
     "models_used": "DCF / DDM / PS / 分析師目標"
   },
@@ -1965,9 +1968,9 @@
     "raw_ticker": "INTU",
     "name": "Intuit Inc.",
     "sector": "半導體與科技",
-    "current_price": 277.49,
+    "current_price": 271.22,
     "fair_value": 290.74,
-    "upside_percent": 4.77,
+    "upside_percent": 7.2,
     "confidence": "高",
     "models": {
       "pb_multiples": 289.5,
@@ -1982,16 +1985,16 @@
     "raw_ticker": "TMUS",
     "name": "T-Mobile US, Inc.",
     "sector": "電訊與公用",
-    "current_price": 158.27,
-    "fair_value": 184.57,
-    "upside_percent": 16.62,
+    "current_price": 157.48,
+    "fair_value": 184.49,
+    "upside_percent": 17.15,
     "confidence": "高",
     "models": {
       "pe_multiples": 229.98,
       "pb_multiples": 116.55,
       "ddm_model": 200.3,
       "ev_sales": 154.82,
-      "analyst_target": 221.2
+      "analyst_target": 220.8
     },
     "models_used": "PE / PB / DDM / PS / 分析師目標"
   },
@@ -2000,14 +2003,14 @@
     "raw_ticker": "ISRG",
     "name": "Intuitive Surgical, Inc.",
     "sector": "醫療保健",
-    "current_price": 402.67,
-    "fair_value": 315.51,
-    "upside_percent": -21.65,
+    "current_price": 407.05,
+    "fair_value": 315.77,
+    "upside_percent": -22.42,
     "confidence": "中",
     "models": {
       "pe_multiples": 274.33,
       "pb_multiples": 184.49,
-      "analyst_target": 487.72
+      "analyst_target": 488.48
     },
     "models_used": "PE / PB / 分析師目標"
   },
@@ -2016,25 +2019,26 @@
     "raw_ticker": "AMAT",
     "name": "Applied Materials, Inc.",
     "sector": "半導體與科技",
-    "current_price": 309.87,
-    "fair_value": 434.78,
-    "upside_percent": 40.31,
-    "confidence": "中",
+    "current_price": 293.24,
+    "fair_value": 359.46,
+    "upside_percent": 22.58,
+    "confidence": "高",
     "models": {
-      "pe_multiples": 598.48,
+      "pe_multiples": 597.49,
+      "pb_multiples": 138.79,
       "ev_sales": 152.03,
-      "analyst_target": 553.83
+      "analyst_target": 549.54
     },
-    "models_used": "PE / PS / 分析師目標"
+    "models_used": "PE / PB / PS / 分析師目標"
   },
   {
     "symbol": "BKNG",
     "raw_ticker": "BKNG",
     "name": "Booking Holdings Inc. Common St",
     "sector": "消費與零售",
-    "current_price": 155.47,
+    "current_price": 147.14,
     "fair_value": 225.34,
-    "upside_percent": 44.94,
+    "upside_percent": 53.15,
     "confidence": "中",
     "models": {
       "pe_multiples": 281.79,
@@ -2048,15 +2052,15 @@
     "raw_ticker": "MU",
     "name": "Micron Technology, Inc.",
     "sector": "半導體與科技",
-    "current_price": 756.75,
-    "fair_value": 763.34,
-    "upside_percent": 0.87,
+    "current_price": 765.49,
+    "fair_value": 757.5,
+    "upside_percent": -1.04,
     "confidence": "高",
     "models": {
       "pb_multiples": 513.87,
       "dcf_5yr": 707.93,
       "ev_sales": 413.63,
-      "analyst_target": 1417.91
+      "analyst_target": 1394.58
     },
     "models_used": "PB / DCF / PS / 分析師目標"
   },
@@ -2065,14 +2069,14 @@
     "raw_ticker": "LRCX",
     "name": "Lam Research Corporation",
     "sector": "半導體與科技",
-    "current_price": 182.15,
-    "fair_value": 248.83,
-    "upside_percent": 36.61,
+    "current_price": 174.63,
+    "fair_value": 246.28,
+    "upside_percent": 41.03,
     "confidence": "中",
     "models": {
       "pe_multiples": 294.03,
       "dcf_5yr": 100.4,
-      "analyst_target": 352.07
+      "analyst_target": 344.4
     },
     "models_used": "PE / DCF / 分析師目標"
   },
@@ -2081,16 +2085,16 @@
     "raw_ticker": "ADI",
     "name": "Analog Devices, Inc.",
     "sector": "半導體與科技",
-    "current_price": 338.61,
-    "fair_value": 330.95,
-    "upside_percent": -2.26,
+    "current_price": 327.35,
+    "fair_value": 330.63,
+    "upside_percent": 1.0,
     "confidence": "高",
     "models": {
-      "pe_multiples": 475.91,
+      "pe_multiples": 475.08,
       "pb_multiples": 295.05,
       "dcf_5yr": 253.03,
       "ddm_model": 188.32,
-      "analyst_target": 442.44
+      "analyst_target": 441.66
     },
     "models_used": "PE / PB / DCF / DDM / 分析師目標"
   },
@@ -2099,13 +2103,13 @@
     "raw_ticker": "KLAC",
     "name": "KLA Corporation",
     "sector": "半導體與科技",
-    "current_price": 142.1,
-    "fair_value": 191.38,
-    "upside_percent": 34.68,
+    "current_price": 135.05,
+    "fair_value": 190.32,
+    "upside_percent": 40.93,
     "confidence": "中",
     "models": {
       "pe_multiples": 170.64,
-      "analyst_target": 212.12
+      "analyst_target": 210.0
     },
     "models_used": "PE / 分析師目標"
   },
@@ -2114,9 +2118,9 @@
     "raw_ticker": "TSM",
     "name": "Taiwan Semiconductor Manufactur",
     "sector": "半導體與科技",
-    "current_price": 330.97,
+    "current_price": 319.8,
     "fair_value": 435.42,
-    "upside_percent": 31.56,
+    "upside_percent": 36.15,
     "confidence": "高",
     "models": {
       "pe_multiples": 561.97,
@@ -2131,14 +2135,14 @@
     "raw_ticker": "ASML",
     "name": "ASML Holding N.V. - New York Re",
     "sector": "半導體與科技",
-    "current_price": 1313.11,
-    "fair_value": 1446.91,
-    "upside_percent": 10.19,
+    "current_price": 1290.99,
+    "fair_value": 1420.24,
+    "upside_percent": 10.01,
     "confidence": "中",
     "models": {
       "pe_multiples": 1536.34,
       "dcf_5yr": 742.14,
-      "analyst_target": 2062.25
+      "analyst_target": 1982.25
     },
     "models_used": "PE / DCF / 分析師目標"
   },
@@ -2147,14 +2151,14 @@
     "raw_ticker": "MRVL",
     "name": "Marvell Technology, Inc.",
     "sector": "半導體與科技",
-    "current_price": 148.86,
-    "fair_value": 184.4,
-    "upside_percent": 23.87,
+    "current_price": 152.06,
+    "fair_value": 184.58,
+    "upside_percent": 21.39,
     "confidence": "中",
     "models": {
       "pe_multiples": 207.68,
       "pb_multiples": 91.2,
-      "analyst_target": 254.33
+      "analyst_target": 254.86
     },
     "models_used": "PE / PB / 分析師目標"
   },
@@ -2163,9 +2167,9 @@
     "raw_ticker": "NXPI",
     "name": "NXP Semiconductors N.V.",
     "sector": "半導體與科技",
-    "current_price": 252.0,
-    "fair_value": 292.49,
-    "upside_percent": 16.07,
+    "current_price": 244.0,
+    "fair_value": 292.55,
+    "upside_percent": 19.9,
     "confidence": "高",
     "models": {
       "pe_multiples": 440.54,
@@ -2173,7 +2177,7 @@
       "dcf_5yr": 447.03,
       "ddm_model": 173.77,
       "ev_sales": 191.3,
-      "analyst_target": 300.89
+      "analyst_target": 301.25
     },
     "models_used": "PE / PB / DCF / DDM / PS / 分析師目標"
   },
@@ -2182,9 +2186,9 @@
     "raw_ticker": "MCHP",
     "name": "Microchip Technology Incorporat",
     "sector": "半導體與科技",
-    "current_price": 59.5,
-    "fair_value": 72.56,
-    "upside_percent": 21.95,
+    "current_price": 57.31,
+    "fair_value": 72.53,
+    "upside_percent": 26.56,
     "confidence": "高",
     "models": {
       "pe_multiples": 106.98,
@@ -2192,7 +2196,7 @@
       "dcf_5yr": 77.97,
       "ddm_model": 77.9,
       "ev_sales": 36.18,
-      "analyst_target": 85.08
+      "analyst_target": 84.88
     },
     "models_used": "PE / PB / DCF / DDM / PS / 分析師目標"
   },
@@ -2201,16 +2205,16 @@
     "raw_ticker": "ON",
     "name": "ON Semiconductor Corporation",
     "sector": "半導體與科技",
-    "current_price": 63.77,
-    "fair_value": 92.13,
-    "upside_percent": 44.47,
+    "current_price": 61.57,
+    "fair_value": 91.97,
+    "upside_percent": 49.37,
     "confidence": "高",
     "models": {
       "pe_multiples": 113.63,
       "pb_multiples": 81.58,
       "dcf_5yr": 114.33,
       "ev_sales": 56.63,
-      "analyst_target": 94.48
+      "analyst_target": 93.68
     },
     "models_used": "PE / PB / DCF / PS / 分析師目標"
   },
@@ -2219,9 +2223,9 @@
     "raw_ticker": "MPWR",
     "name": "Monolithic Power Systems, Inc.",
     "sector": "半導體與科技",
-    "current_price": 1361.21,
+    "current_price": 1308.55,
     "fair_value": 1475.46,
-    "upside_percent": 8.39,
+    "upside_percent": 12.76,
     "confidence": "中",
     "models": {
       "pe_multiples": 1119.56,
@@ -2234,15 +2238,15 @@
     "raw_ticker": "TER",
     "name": "Teradyne, Inc.",
     "sector": "半導體與科技",
-    "current_price": 225.77,
-    "fair_value": 225.98,
-    "upside_percent": 0.09,
+    "current_price": 225.0,
+    "fair_value": 223.24,
+    "upside_percent": -0.78,
     "confidence": "高",
     "models": {
       "pe_multiples": 291.85,
       "dcf_5yr": 106.13,
       "ev_sales": 111.92,
-      "analyst_target": 394.0
+      "analyst_target": 383.06
     },
     "models_used": "PE / DCF / PS / 分析師目標"
   },
@@ -2251,14 +2255,14 @@
     "raw_ticker": "SWKS",
     "name": "Skyworks Solutions, Inc.",
     "sector": "半導體與科技",
-    "current_price": 78.21,
-    "fair_value": 110.97,
-    "upside_percent": 41.89,
+    "current_price": 77.74,
+    "fair_value": 111.11,
+    "upside_percent": 42.93,
     "confidence": "中",
     "models": {
       "pb_multiples": 161.01,
       "ev_sales": 92.39,
-      "analyst_target": 79.5
+      "analyst_target": 79.94
     },
     "models_used": "PB / PS / 分析師目標"
   },
@@ -2267,9 +2271,9 @@
     "raw_ticker": "PLTR",
     "name": "Palantir Technologies Inc.",
     "sector": "半導體與科技",
-    "current_price": 179.83,
+    "current_price": 179.16,
     "fair_value": 223.06,
-    "upside_percent": 24.04,
+    "upside_percent": 24.5,
     "confidence": "低",
     "models": {
       "analyst_target": 223.06
@@ -2281,12 +2285,12 @@
     "raw_ticker": "PANW",
     "name": "Palo Alto Networks, Inc.",
     "sector": "半導體與科技",
-    "current_price": 439.82,
-    "fair_value": 419.94,
-    "upside_percent": -4.52,
+    "current_price": 440.0,
+    "fair_value": 421.96,
+    "upside_percent": -4.1,
     "confidence": "低",
     "models": {
-      "analyst_target": 419.94
+      "analyst_target": 421.96
     },
     "models_used": "分析師目標"
   },
@@ -2295,9 +2299,9 @@
     "raw_ticker": "CRWD",
     "name": "CrowdStrike Holdings, Inc.",
     "sector": "半導體與科技",
-    "current_price": 231.4,
+    "current_price": 230.15,
     "fair_value": 256.24,
-    "upside_percent": 10.73,
+    "upside_percent": 11.34,
     "confidence": "低",
     "models": {
       "analyst_target": 256.24
@@ -2309,9 +2313,9 @@
     "raw_ticker": "SAP",
     "name": "SAP  SE",
     "sector": "半導體與科技",
-    "current_price": 196.43,
+    "current_price": 195.75,
     "fair_value": 209.4,
-    "upside_percent": 6.6,
+    "upside_percent": 6.97,
     "confidence": "高",
     "models": {
       "pe_multiples": 227.39,
@@ -2326,15 +2330,15 @@
     "raw_ticker": "ORCL",
     "name": "Oracle Corporation",
     "sector": "半導體與科技",
-    "current_price": 97.18,
-    "fair_value": 86.08,
-    "upside_percent": -11.42,
+    "current_price": 107.0,
+    "fair_value": 138.85,
+    "upside_percent": 29.77,
     "confidence": "中",
     "models": {
-      "pb_multiples": 85.86,
-      "ddm_model": 85.6,
-      "ev_sales": 86.78
+      "pb_multiples": 111.72,
+      "ev_sales": 92.41,
+      "analyst_target": 212.43
     },
-    "models_used": "PB / DDM / PS"
+    "models_used": "PB / PS / 分析師目標"
   }
 ]
