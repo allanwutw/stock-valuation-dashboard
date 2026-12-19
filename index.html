@@ -54,20 +54,20 @@
     .fair-positive { color: var(--red); }
     .fair-negative { color: var(--green); }
     .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; }
-    .pill-up { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-soft); }
-    .pill-up-strong { background: var(--red); color: #fff; border: 1px solid var(--red); }
-    .pill-down { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-soft); }
-    .pill-down-strong { background: var(--green); color: #fff; border: 1px solid var(--green); }
-    .pill-flat { background: #f2f4f7; color: #667085; border: 1px solid #eaecf0; }
+    .pill-up { color: var(--red); }
+    .pill-up-strong { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-soft); }
+    .pill-down { color: var(--green); }
+    .pill-down-strong { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-soft); }
+    .pill-flat { color: #667085; }
     .badge-conf-高 { background: var(--green-soft); color: #05603a; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; }
     .badge-conf-中 { background: var(--amber-soft); color: #93370d; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; }
     .badge-conf-低 { background: var(--red-soft); color: #912018; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; }
     .tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; white-space: nowrap; border: 1px solid transparent; }
-    .tag-bull { background: var(--red-bg); color: var(--red); border-color: var(--red-soft); }
-    .tag-bull-strong { background: var(--red); color: #fff; }
-    .tag-bear { background: var(--green-bg); color: var(--green); border-color: var(--green-soft); }
-    .tag-bear-strong { background: var(--green); color: #fff; }
-    .tag-neutral { background: #f2f4f7; color: #475467; border-color: #eaecf0; }
+    .tag-bull { color: var(--red); }
+    .tag-bull-strong { background: var(--red-bg); color: var(--red); border-color: var(--red-soft); }
+    .tag-bear { color: var(--green); }
+    .tag-bear-strong { background: var(--green-bg); color: var(--green); border-color: var(--green-soft); }
+    .tag-neutral { color: #475467; }
     .tag-warn { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-soft); }
     .tag-combo-buy { background: var(--red); color: #fff; box-shadow: 0 2px 6px rgba(217,45,32,.35); }
     .tag-combo-up { background: var(--red-soft); color: #912018; }
@@ -218,6 +218,15 @@
       return raw.endsWith('.TW') || raw.endsWith('.TWO') ? 'tw' : 'us';
     }
 
+    const SECTOR_ZH = {
+      'Technology': '科技', 'Financial Services': '金融', 'Consumer Defensive': '必需消費',
+      'Healthcare': '醫療保健', 'ETF': 'ETF', 'Industrials': '工業',
+      'Communication Services': '通訊服務', 'Consumer Cyclical': '非必需消費',
+      'Basic Materials': '原物料', 'Energy': '能源', 'Real Estate': '不動產',
+      'Utilities': '公用事業', 'Semiconductors': '半導體'
+    };
+    function sectorZh(sector) { return SECTOR_ZH[sector] || sector || '-'; }
+
     function getHolding(symbol) {
       const h = portfolioMap[symbol];
       if (!h || !Number(h.cost) || Number(h.cost) <= 0) return null;
@@ -319,7 +328,7 @@
         if (onlyStarred && !starredSymbols.includes(item.symbol)) return false;
         if (onlyHoldings && !getHolding(item.symbol)) return false;
         if (searchQuery) {
-          const hay = `${item.symbol || ''} ${item.name || ''} ${item.sector || ''}`.toLowerCase();
+          const hay = `${item.symbol || ''} ${item.name || ''} ${item.sector || ''} ${sectorZh(item.sector)}`.toLowerCase();
           if (!hay.includes(searchQuery)) return false;
         }
         return true;
@@ -388,7 +397,7 @@
             <td><span class="${upsidePill}">${upside > 0 ? '+' : ''}${upside.toFixed(2)}%</span></td>
             <td><span class="tag ${techClass}">${tech}</span><div class="sub-line">RSI <span class="${rsiCls}">${item.rsi14 ?? '-'}${rsiNote}</span></div></td>
             <td><span class="tag ${comboClass}">${combo}</span></td>
-            <td><span class="sector-chip">${item.sector || '-'}</span></td>
+            <td><span class="sector-chip" title="${item.sector || ''}">${sectorZh(item.sector)}</span></td>
             <td class="models-text">${item.models_used || '-'}</td>
             <td><span class="badge-conf-${item.confidence || '低'}">${item.confidence || '-'}</span></td>
           </tr>
@@ -401,7 +410,7 @@
       if (!item) return;
       activeSymbol = symbol;
       const prefix = getMarketType(item) === 'tw' ? 'NT$' : '$';
-      document.getElementById('modal-title').textContent = `${item.symbol} ${item.name}（${item.sector}）`;
+      document.getElementById('modal-title').textContent = `${item.symbol} ${item.name}（${sectorZh(item.sector)}）`;
       document.getElementById('modal-metrics').innerHTML = `
         <div class="metric-card"><div class="k">MA20 / MA60</div><div class="v">${item.ma20 ?? '-'} / ${item.ma60 ?? '-'}</div></div>
         <div class="metric-card"><div class="k">MA240 (年線)</div><div class="v" style="color:#805ad5;">${item.ma240 ?? '-'}</div></div>
