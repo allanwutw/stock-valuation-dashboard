@@ -36,6 +36,8 @@
     .sub-line { font-size: 12px; color: #718096; margin-top: 2px; }
     .badge-positive { color: #e53e3e; font-weight: bold; }
     .badge-negative { color: #38a169; font-weight: bold; }
+    .fair-positive { color: #e53e3e; }
+    .fair-negative { color: #38a169; }
     .badge-conf-高 { background: #c6f6d5; color: #22543d; padding: 3px 8px; border-radius: 4px; font-size: 13px; }
     .badge-conf-中 { background: #feebc8; color: #744210; padding: 3px 8px; border-radius: 4px; font-size: 13px; }
     .badge-conf-低 { background: #fed7d7; color: #742a2a; padding: 3px 8px; border-radius: 4px; font-size: 13px; }
@@ -103,12 +105,12 @@
         <thead>
           <tr>
             <th>追蹤 / 代號與名稱</th>
-            <th onclick="sortData('sector')">產業分類 ↕</th>
             <th onclick="sortData('current_price')">當前股價 / 損益 ↕</th>
             <th onclick="sortData('fair_value')">綜合公允價 ↕</th>
             <th onclick="sortData('upside_percent')">潛在報酬 ↕</th>
             <th onclick="sortData('tech_score')">技術訊號 ↕</th>
             <th onclick="sortData('combo_signal')">綜合訊號 ↕</th>
+            <th onclick="sortData('sector')">產業分類 ↕</th>
             <th>估值模型</th>
             <th onclick="sortData('confidence')">信賴度 ↕</th>
           </tr>
@@ -328,12 +330,12 @@
               <button class="star-btn ${isStarred ? 'starred' : ''}" onclick="toggleStar('${item.symbol}', event)" title="加入/取消追蹤">★</button>
               <strong>${item.symbol}</strong> ${item.name}
             </td>
-            <td>${item.sector || '-'}</td>
-            <td>${prefix}${formatNumber(item.current_price)}${pnlHtml}</td>
-            <td>${prefix}${formatNumber(item.fair_value)}</td>
+            <td><strong>${prefix}${formatNumber(item.current_price)}</strong>${pnlHtml}</td>
+            <td class="${upside > 0 ? 'fair-positive' : (upside < 0 ? 'fair-negative' : '')}">${prefix}${formatNumber(item.fair_value)}</td>
             <td class="${upsideClass}">${upside > 0 ? '+' : ''}${upside.toFixed(2)}%</td>
             <td><span class="tag ${techClass}">${item.tech_signal || '-'}</span><div class="sub-line">RSI ${item.rsi14 ?? '-'}</div></td>
             <td><span class="tag ${comboClass}">${combo}</span></td>
+            <td>${item.sector || '-'}</td>
             <td>${item.models_used || '-'}</td>
             <td><span class="badge-conf-${item.confidence || '低'}">${item.confidence || '-'}</span></td>
           </tr>
