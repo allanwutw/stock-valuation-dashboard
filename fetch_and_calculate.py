@@ -182,6 +182,8 @@ def compute_technical_indicators(hist):
 
     highs = hist["High"].reindex(closes.index).ffill() if "High" in hist.columns else closes
     lows = hist["Low"].reindex(closes.index).ffill() if "Low" in hist.columns else closes
+    opens = hist["Open"].reindex(closes.index).ffill() if "Open" in hist.columns else closes
+    volumes = hist["Volume"].reindex(closes.index).fillna(0) if "Volume" in hist.columns else None
 
     def sma(series, window):
         if len(series) < window:
@@ -192,6 +194,11 @@ def compute_technical_indicators(hist):
     ma20 = sma(closes, 20)
     ma60 = sma(closes, 60)
     ma240 = sma(closes, 240)
+
+    # 先計算整條均線序列，避免在迴圈內重複計算
+    ma20_series = closes.rolling(20).mean()
+    ma60_series = closes.rolling(60).mean()
+    ma240_series = closes.rolling(240).mean()
 
     # RSI(14) Wilder smoothing
     delta = closes.diff()
@@ -250,18 +257,33 @@ def compute_technical_indicators(hist):
         signal = "空頭排列"
         score = -2
 
-    # 近 90 日精簡 K 線供前端繪圖
-    tail_hist = hist.tail(90)
+    # 近 250 個交易日完整 OHLCV 與均線（供 Lightweight Charts 縮放與繪製成交量副圖）
+    tail_idx = closes.tail(250).index
     history_points = []
-    for idx_dt, row in tail_hist.iterrows():
-        c = _extract_positive_number(row.get("Close"))
+    for idx_dt in tail_idx:
+        c = _extract_positive_number(closes.get(idx_dt))
         if c is None:
             continue
+        o = _extract_positive_number(opens.get(idx_dt)) or c
+        h = _extract_positive_number(highs.get(idx_dt)) or max(o, c)
+        l = _extract_positive_number(lows.get(idx_dt)) or min(o, c)
+        v = _extract_number(volumes.get(idx_dt)) if volumes is not None else 0
+        v_int = int(max(0, v)) if v is not None else 0
+
+        m20_val = _extract_positive_number(ma20_series.get(idx_dt))
+        m60_val = _extract_positive_number(ma60_series.get(idx_dt))
+        m240_val = _extract_positive_number(ma240_series.get(idx_dt))
+
         history_points.append({
             "date": idx_dt.strftime("%Y-%m-%d"),
+            "open": round(o, 2),
+            "high": round(h, 2),
+            "low": round(l, 2),
             "close": round(c, 2),
-            "ma20": round(float(closes.reindex(hist.index).rolling(20).mean().get(idx_dt, c)), 2) if len(closes) >= 20 else None,
-            "ma60": round(float(closes.reindex(hist.index).rolling(60).mean().get(idx_dt, c)), 2) if len(closes) >= 60 else None,
+            "volume": v_int,
+            "ma20": round(m20_val, 2) if m20_val is not None else None,
+            "ma60": round(m60_val, 2) if m60_val is not None else None,
+            "ma240": round(m240_val, 2) if m240_val is not None else None,
         })
 
     return {
@@ -454,7 +476,8 @@ def fetch_all_market_data():
 
             hist = None
             try:
-                hist = ticker_obj.history(period="1y")
+                # 改為抓取 2 年資料，確保能完整計算近一年的 MA240 年線
+                hist = ticker_obj.history(period="2y")
             except Exception:
                 hist = None
 

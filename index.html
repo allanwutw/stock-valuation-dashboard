@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>多模型股票公允估值儀表板</title>
+  <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f4f6f9; color: #2d3748; padding: 20px; margin: 0; font-size: 15px; }
     .container { max-width: 1320px; margin: 0 auto; background: white; padding: 24px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
@@ -45,19 +46,21 @@
     .tag-combo-buy { background: #ebf8ff; color: #2b6cb0; border: 1px solid #90cdf4; }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: #fff; border-radius: 12px; max-width: 720px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+    .modal { background: #fff; border-radius: 12px; max-width: 780px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .modal-close { background: none; border: none; font-size: 24px; cursor: pointer; color: #718096; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 12px 0 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0 14px; }
     .metric-card { background: #f7fafc; border-radius: 8px; padding: 10px 12px; }
     .metric-card .k { font-size: 12px; color: #718096; }
-    .metric-card .v { font-size: 16px; font-weight: 700; margin-top: 2px; }
-    .cost-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #e2e8f0; margin-top: 12px; }
+    .metric-card .v { font-size: 15px; font-weight: 700; margin-top: 2px; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; font-weight: 600; padding: 6px 8px; background: #f8fafc; border: 1px solid #e2e8f0; border-bottom: none; border-radius: 8px 8px 0 0; }
+    #tv-chart { width: 100%; height: 340px; border: 1px solid #e2e8f0; border-radius: 0 0 8px 8px; background: #fff; position: relative; }
+    .chart-empty { padding: 140px 20px; text-align: center; color: #718096; font-size: 14px; }
+    .cost-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #e2e8f0; margin-top: 14px; }
     .cost-form label { display: flex; flex-direction: column; font-size: 13px; color: #4a5568; gap: 4px; }
     .cost-form input { padding: 7px 10px; border: 1px solid #cbd5e0; border-radius: 6px; width: 140px; font-size: 14px; }
     .btn-primary { background: #3182ce; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 14px; }
     .btn-danger { background: #fff; color: #c53030; border: 1px solid #feb2b2; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; }
-    canvas { width: 100%; height: 220px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; }
     .footer { text-align: center; margin-top: 24px; font-size: 13px; color: #a0aec0; }
   </style>
 </head>
@@ -126,7 +129,17 @@
         <button class="modal-close" onclick="closeModal()">×</button>
       </div>
       <div class="grid-4" id="modal-metrics"></div>
-      <canvas id="price-chart" width="660" height="220"></canvas>
+
+      <!-- 同色系動態圖例列（字體顏色直接跟著線條走） -->
+      <div class="chart-legend" id="chart-legend">
+        <span id="leg-ohlc" style="color: #1a202c;">K線: -</span>
+        <span id="leg-ma20" style="color: #3182ce;">● MA20(月): -</span>
+        <span id="leg-ma60" style="color: #d69e2e;">● MA60(季): -</span>
+        <span id="leg-ma240" style="color: #805ad5;">● MA240(年): -</span>
+        <span id="leg-vol" style="color: #64748b;">成交量: -</span>
+      </div>
+      <div id="tv-chart"></div>
+
       <div class="cost-form">
         <label>平均成交均價（成本）
           <input type="number" step="0.01" min="0" id="cost-input" placeholder="例如 180.5">
@@ -151,6 +164,8 @@
     let currentSortColumn = null;
     let sortAscending = true;
     let activeSymbol = null;
+    let tvChart = null;
+    let resizeHandler = null;
 
     let starredSymbols = JSON.parse(localStorage.getItem('starredStocks') || '[]');
     let portfolioMap = JSON.parse(localStorage.getItem('customPortfolio') || '{}');
@@ -334,20 +349,30 @@
       document.getElementById('modal-title').textContent = `${item.symbol} ${item.name}（${item.sector}）`;
       document.getElementById('modal-metrics').innerHTML = `
         <div class="metric-card"><div class="k">MA20 / MA60</div><div class="v">${item.ma20 ?? '-'} / ${item.ma60 ?? '-'}</div></div>
+        <div class="metric-card"><div class="k">MA240 (年線)</div><div class="v" style="color:#805ad5;">${item.ma240 ?? '-'}</div></div>
         <div class="metric-card"><div class="k">季線乖離率</div><div class="v">${item.bias60 != null ? `${item.bias60 > 0 ? '+' : ''}${item.bias60}%` : '-'}</div></div>
-        <div class="metric-card"><div class="k">RSI (14)</div><div class="v">${item.rsi14 ?? '-'}</div></div>
-        <div class="metric-card"><div class="k">KD (K / D)</div><div class="v">${item.kd_k ?? '-'} / ${item.kd_d ?? '-'}</div></div>
+        <div class="metric-card"><div class="k">RSI / KD</div><div class="v">${item.rsi14 ?? '-'} (${item.kd_k ?? '-'}/${item.kd_d ?? '-'})</div></div>
       `;
       const h = portfolioMap[symbol] || {};
       document.getElementById('cost-input').value = h.cost ?? '';
       document.getElementById('shares-input').value = h.shares ?? '';
       renderModalPnlPreview(item, prefix);
-      drawChart(item);
       document.getElementById('detail-modal').classList.add('open');
+
+      // 確保 Modal 開啟並取得實際寬度後再渲染圖表
+      requestAnimationFrame(() => drawChart(item));
     }
 
     function closeModal() {
       document.getElementById('detail-modal').classList.remove('open');
+      if (tvChart) {
+        tvChart.remove();
+        tvChart = null;
+      }
+      if (resizeHandler) {
+        window.removeEventListener('resize', resizeHandler);
+        resizeHandler = null;
+      }
       activeSymbol = null;
     }
 
@@ -391,60 +416,162 @@
       renderTable();
     }
 
+    function updateLegendText(c, m20, m60, m240, v) {
+      document.getElementById('leg-ohlc').textContent = c
+        ? `開:${c.open} 高:${c.high} 低:${c.low} 收:${c.close}`
+        : 'K線: -';
+      document.getElementById('leg-ma20').textContent = m20 != null ? `● MA20(月): ${m20}` : '● MA20(月): -';
+      document.getElementById('leg-ma60').textContent = m60 != null ? `● MA60(季): ${m60}` : '● MA60(季): -';
+      document.getElementById('leg-ma240').textContent = m240 != null ? `● MA240(年): ${m240}` : '● MA240(年): -';
+      document.getElementById('leg-vol').textContent = v != null ? `成交量: ${Number(v).toLocaleString()}` : '成交量: -';
+    }
+
     function drawChart(item) {
-      const canvas = document.getElementById('price-chart');
-      const ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const container = document.getElementById('tv-chart');
+      if (tvChart) {
+        tvChart.remove();
+        tvChart = null;
+      }
+      if (resizeHandler) {
+        window.removeEventListener('resize', resizeHandler);
+        resizeHandler = null;
+      }
+      container.innerHTML = '';
+
       const pts = Array.isArray(item.history) ? item.history : [];
       if (pts.length < 2) {
-        ctx.fillStyle = '#718096'; ctx.font = '14px sans-serif';
-        ctx.fillText('尚無歷史 K 線資料（請重新執行 GitHub Actions 更新）', 20, 110);
+        container.innerHTML = '<div class="chart-empty">尚無歷史 K 線資料（請重新執行 GitHub Actions 更新）</div>';
         return;
       }
 
-      const h = getHolding(item.symbol);
-      const prices = pts.flatMap(p => [p.close, p.ma20, p.ma60].filter(v => typeof v === 'number'));
-      if (h) prices.push(h.cost);
-      const minP = Math.min(...prices) * 0.98;
-      const maxP = Math.max(...prices) * 1.02;
-      const padL = 56, padR = 16, padT = 18, padB = 26;
-      const plotW = canvas.width - padL - padR;
-      const plotH = canvas.height - padT - padB;
-      const xOf = i => padL + (i / (pts.length - 1)) * plotW;
-      const yOf = v => padT + (1 - (v - minP) / Math.max(1e-6, maxP - minP)) * plotH;
+      const candles = [];
+      const volumes = [];
+      const ma20Data = [];
+      const ma60Data = [];
+      const ma240Data = [];
 
-      const drawLine = (getter, color, dash = []) => {
-        ctx.save();
-        ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.setLineDash(dash);
-        ctx.beginPath();
-        let started = false;
-        pts.forEach((p, i) => {
-          const v = getter(p);
-          if (typeof v !== 'number') return;
-          const x = xOf(i), y = yOf(v);
-          if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+      pts.forEach(p => {
+        const openVal = Number(p.open ?? p.close);
+        const closeVal = Number(p.close);
+        const highVal = Number(p.high ?? Math.max(openVal, closeVal));
+        const lowVal = Number(p.low ?? Math.min(openVal, closeVal));
+        const isUp = closeVal >= openVal;
+
+        candles.push({
+          time: p.date,
+          open: openVal,
+          high: highVal,
+          low: lowVal,
+          close: closeVal,
         });
-        ctx.stroke(); ctx.restore();
-      };
 
-      drawLine(p => p.ma60, '#d69e2e');
-      drawLine(p => p.ma20, '#3182ce');
-      drawLine(p => p.close, '#1a202c');
+        volumes.push({
+          time: p.date,
+          value: Number(p.volume ?? 0),
+          color: isUp ? 'rgba(229, 62, 62, 0.5)' : 'rgba(56, 161, 105, 0.5)',
+        });
 
+        if (typeof p.ma20 === 'number') ma20Data.push({ time: p.date, value: p.ma20 });
+        if (typeof p.ma60 === 'number') ma60Data.push({ time: p.date, value: p.ma60 });
+        if (typeof p.ma240 === 'number') ma240Data.push({ time: p.date, value: p.ma240 });
+      });
+
+      tvChart = LightweightCharts.createChart(container, {
+        width: container.clientWidth || 680,
+        height: 340,
+        layout: { background: { color: '#ffffff' }, textColor: '#334155' },
+        grid: {
+          vertLines: { color: '#f1f5f9' },
+          horzLines: { color: '#f1f5f9' },
+        },
+        crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
+        rightPriceScale: { borderColor: '#cbd5e1' },
+        timeScale: { borderColor: '#cbd5e1', timeVisible: false },
+      });
+
+      // 主圖：K 線（台股紅漲綠跌），底部預留空間給成交量副圖
+      const candleSeries = tvChart.addCandlestickSeries({
+        upColor: '#e53e3e',
+        downColor: '#38a169',
+        borderVisible: false,
+        wickUpColor: '#e53e3e',
+        wickDownColor: '#38a169',
+      });
+      candleSeries.priceScale().applyOptions({
+        scaleMargins: { top: 0.06, bottom: 0.28 },
+      });
+      candleSeries.setData(candles);
+
+      // 副圖：成交量（獨立隱藏 Y 軸，固定在底部）
+      const volumeSeries = tvChart.addHistogramSeries({
+        priceFormat: { type: 'volume' },
+        priceScaleId: '',
+      });
+      volumeSeries.priceScale().applyOptions({
+        scaleMargins: { top: 0.78, bottom: 0 },
+      });
+      volumeSeries.setData(volumes);
+
+      // 均線：月線(藍)、季線(橘)、年線(紫虛線)
+      const ma20Series = tvChart.addLineSeries({
+        color: '#3182ce', lineWidth: 1.5, priceLineVisible: false, lastValueVisible: false,
+      });
+      ma20Series.setData(ma20Data);
+
+      const ma60Series = tvChart.addLineSeries({
+        color: '#d69e2e', lineWidth: 1.5, priceLineVisible: false, lastValueVisible: false,
+      });
+      ma60Series.setData(ma60Data);
+
+      const ma240Series = tvChart.addLineSeries({
+        color: '#805ad5', lineWidth: 1.5, lineStyle: LightweightCharts.LineStyle.Dashed,
+        priceLineVisible: false, lastValueVisible: false,
+      });
+      ma240Series.setData(ma240Data);
+
+      // 若有設定自訂成本，在圖上畫出紅色虛線成本線
+      const h = getHolding(item.symbol);
       if (h) {
-        const yCost = yOf(h.cost);
-        ctx.save();
-        ctx.strokeStyle = '#e53e3e'; ctx.setLineDash([6, 4]); ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.moveTo(padL, yCost); ctx.lineTo(canvas.width - padR, yCost); ctx.stroke();
-        ctx.fillStyle = '#e53e3e'; ctx.font = '12px sans-serif';
-        ctx.fillText(`成本 ${h.cost}`, padL + 6, yCost - 4);
-        ctx.restore();
+        candleSeries.createPriceLine({
+          price: h.cost,
+          color: '#e53e3e',
+          lineWidth: 1.5,
+          lineStyle: LightweightCharts.LineStyle.Dashed,
+          axisLabelVisible: true,
+          title: `成本 ${h.cost}`,
+        });
       }
 
-      ctx.fillStyle = '#4a5568'; ctx.font = '12px sans-serif';
-      ctx.fillText(maxP.toFixed(1), 4, padT + 8);
-      ctx.fillText(minP.toFixed(1), 4, canvas.height - padB);
-      ctx.fillText('收盤(黑) / MA20(藍) / MA60(黃)', padL, canvas.height - 6);
+      // 預設顯示最新一日的數值
+      const last = pts[pts.length - 1];
+      updateLegendText(
+        { open: last.open ?? last.close, high: last.high ?? last.close, low: last.low ?? last.close, close: last.close },
+        last.ma20, last.ma60, last.ma240, last.volume
+      );
+
+      // 十字線移動時即時更新上方同色系圖例
+      tvChart.subscribeCrosshairMove((param) => {
+        if (!param.time) {
+          updateLegendText(
+            { open: last.open ?? last.close, high: last.high ?? last.close, low: last.low ?? last.close, close: last.close },
+            last.ma20, last.ma60, last.ma240, last.volume
+          );
+          return;
+        }
+        const c = param.seriesData.get(candleSeries);
+        const v = param.seriesData.get(volumeSeries);
+        const m20 = param.seriesData.get(ma20Series);
+        const m60 = param.seriesData.get(ma60Series);
+        const m240 = param.seriesData.get(ma240Series);
+        updateLegendText(c, m20 ? m20.value : null, m60 ? m60.value : null, m240 ? m240.value : null, v ? v.value : null);
+      });
+
+      tvChart.timeScale().fitContent();
+
+      resizeHandler = () => {
+        if (tvChart) tvChart.applyOptions({ width: container.clientWidth });
+      };
+      window.addEventListener('resize', resizeHandler);
     }
 
     function exportPortfolio() {
