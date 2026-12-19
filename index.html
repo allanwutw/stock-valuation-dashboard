@@ -41,7 +41,12 @@
     tbody tr:nth-child(even) td:first-child { background: #fcfcfd; }
     tbody tr:hover td:first-child { background: #eff8ff; }
     th:first-child { background: #f8fafc; z-index: 3; }
-    .star-btn { cursor: pointer; font-size: 19px; color: #d0d5dd; background: none; border: none; margin-right: 6px; vertical-align: middle; padding: 0; }
+    td:first-child, th:first-child { width: 118px; max-width: 118px; }
+    .name-cell { display: flex; align-items: center; gap: 5px; }
+    .name-stack { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
+    .ticker-line { font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .name-line { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 86px; }
+    .star-btn { cursor: pointer; font-size: 19px; color: #d0d5dd; background: none; border: none; margin-right: 0; vertical-align: middle; padding: 0; flex: none; }
     .star-btn.starred { color: #fdb022; text-shadow: 0 1px 2px rgba(253,176,34,.5); }
     .sub-line { font-size: 12px; color: var(--muted); margin-top: 3px; }
     .badge-positive { color: var(--red); font-weight: 700; }
@@ -140,7 +145,7 @@
       <table>
         <thead>
           <tr>
-            <th>追蹤 / 代號與名稱</th>
+            <th>追蹤 / 代號<br>名稱</th>
             <th onclick="sortData('current_price')">當前股價 / 損益 ↕</th>
             <th onclick="sortData('fair_value')">綜合公允價 ↕</th>
             <th onclick="sortData('upside_percent')">潛在報酬 ↕</th>
@@ -374,10 +379,10 @@
 
         return `
           <tr onclick="openModal('${item.symbol}')">
-            <td>
+            <td><div class="name-cell">
               <button class="star-btn ${isStarred ? 'starred' : ''}" onclick="toggleStar('${item.symbol}', event)" title="加入/取消追蹤">★</button>
-              <strong>${item.symbol}</strong> ${item.name}
-            </td>
+              <div class="name-stack"><span class="ticker-line">${item.symbol}</span><span class="name-line" title="${item.name}">${item.name}</span></div>
+            </div></td>
             <td><strong>${prefix}${formatNumber(item.current_price)}</strong>${pnlHtml}</td>
             <td class="${upside > 0 ? 'fair-positive' : (upside < 0 ? 'fair-negative' : '')}">${prefix}${formatNumber(item.fair_value)}</td>
             <td><span class="${upsidePill}">${upside > 0 ? '+' : ''}${upside.toFixed(2)}%</span></td>
