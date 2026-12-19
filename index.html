@@ -6,64 +6,99 @@
   <title>多模型股票公允估值儀表板</title>
   <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f4f6f9; color: #2d3748; padding: 20px; margin: 0; font-size: 15px; }
-    .container { max-width: 1320px; margin: 0 auto; background: white; padding: 24px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-    h1 { margin-bottom: 6px; font-size: 26px; color: #1a202c; }
-    p.subtitle { color: #718096; margin-bottom: 16px; font-size: 15px; }
-    .portfolio-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 16px; margin-bottom: 18px; }
+    :root { --red:#d92d20; --red-bg:#fef3f2; --red-soft:#fee4e2; --green:#067647; --green-bg:#ecfdf3; --green-soft:#d3f8df; --amber:#b54708; --amber-bg:#fffaeb; --amber-soft:#fef0c7; --blue:#175cd3; --blue-bg:#eff8ff; --ink:#1a202c; --muted:#667085; --line:#eaecf0; }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; background: linear-gradient(180deg,#eef4ff 0,#f4f6f9 220px); color: #2d3748; padding: 16px; margin: 0; font-size: 15px; }
+    .container { max-width: 1320px; margin: 0 auto; background: white; padding: 22px; border-radius: 16px; box-shadow: 0 8px 28px rgba(16,24,40,.10); }
+    h1 { margin: 0 0 6px; font-size: 26px; color: var(--ink); letter-spacing: .2px; }
+    p.subtitle { color: var(--muted); margin: 0 0 16px; font-size: 15px; }
+    .portfolio-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: linear-gradient(90deg,#f7fafc,#eff8ff); border: 1px solid #dbeafe; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; }
     .portfolio-stats { display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; }
     .portfolio-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .portfolio-actions button { padding: 6px 12px; font-size: 13px; border: 1px solid #cbd5e0; background: #fff; border-radius: 6px; cursor: pointer; }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
-    .filters { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .filters button { padding: 8px 16px; border: 1px solid #cbd5e0; background: #fff; color: #2d3748; border-radius: 6px; cursor: pointer; font-size: 15px; font-weight: 500; white-space: nowrap; transition: all 0.15s ease; }
-    .filters button:hover { background: #edf2f7; }
-    .filters button.active { background: #3182ce; color: white; border-color: #3182ce; }
+    .portfolio-actions button { padding: 6px 12px; font-size: 13px; border: 1px solid #cbd5e0; background: #fff; border-radius: 999px; cursor: pointer; }
+    .portfolio-actions button:hover { background: #edf2f7; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+    .filters { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .filters button { padding: 8px 15px; border: 1px solid #d0d5dd; background: #fff; color: #344054; border-radius: 999px; cursor: pointer; font-size: 15px; font-weight: 500; white-space: nowrap; transition: all .15s ease; }
+    .filters button:hover { background: #f2f4f7; }
+    .filters button.active { background: #3182ce; color: white; border-color: #3182ce; box-shadow: 0 2px 8px rgba(49,130,206,.35); }
     .filters button.star-filter-active { background: #ecc94b; color: #744210; border-color: #d69e2e; font-weight: 600; }
     .filters button.etf-filter-active { background: #319795; color: white; border-color: #2c7a7b; font-weight: 600; }
     .filters button.hold-filter-active { background: #5a67d8; color: white; border-color: #4c51bf; font-weight: 600; }
-    .filter-divider { width: 1px; height: 24px; background-color: #cbd5e0; margin: 0 4px; }
-    .search-box input { padding: 8px 14px; border: 1px solid #cbd5e0; border-radius: 6px; width: 220px; font-size: 15px; }
-    .table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table { width: 100%; border-collapse: collapse; margin-top: 5px; }
-    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #edf2f7; font-size: 14px; vertical-align: middle; }
-    th { background: #f7fafc; color: #4a5568; font-weight: 600; cursor: pointer; user-select: none; white-space: nowrap; }
-    th:hover { background: #edf2f7; }
+    .filter-divider { width: 1px; height: 24px; background-color: #d0d5dd; margin: 0 4px; }
+    .search-box input { padding: 9px 14px; border: 1px solid #d0d5dd; border-radius: 999px; width: 230px; font-size: 15px; outline: none; }
+    .search-box input:focus { border-color: #3182ce; box-shadow: 0 0 0 3px rgba(49,130,206,.18); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); margin: 0 0 10px; align-items: center; }
+    .table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 12px; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; }
+    th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid var(--line); font-size: 14px; vertical-align: middle; white-space: nowrap; }
+    th { background: #f8fafc; color: #475467; font-weight: 700; cursor: pointer; user-select: none; position: sticky; top: 0; z-index: 2; }
+    th:hover { background: #eef4ff; }
     tbody tr { cursor: pointer; }
-    tbody tr:hover { background: #f8fafc; }
-    .star-btn { cursor: pointer; font-size: 19px; color: #cbd5e0; background: none; border: none; margin-right: 6px; vertical-align: middle; }
-    .star-btn.starred { color: #ecc94b; }
-    .sub-line { font-size: 12px; color: #718096; margin-top: 2px; }
-    .badge-positive { color: #e53e3e; font-weight: bold; }
-    .badge-negative { color: #38a169; font-weight: bold; }
-    .fair-positive { color: #e53e3e; }
-    .fair-negative { color: #38a169; }
-    .badge-conf-高 { background: #c6f6d5; color: #22543d; padding: 3px 8px; border-radius: 4px; font-size: 13px; }
-    .badge-conf-中 { background: #feebc8; color: #744210; padding: 3px 8px; border-radius: 4px; font-size: 13px; }
-    .badge-conf-低 { background: #fed7d7; color: #742a2a; padding: 3px 8px; border-radius: 4px; font-size: 13px; }
-    .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
-    .tag-bull { background: #fed7d7; color: #9b2c2c; }
-    .tag-bear { background: #c6f6d5; color: #22543d; }
-    .tag-neutral { background: #edf2f7; color: #4a5568; }
-    .tag-combo-buy { background: #ebf8ff; color: #2b6cb0; border: 1px solid #90cdf4; }
+    tbody tr:nth-child(even) { background: #fcfcfd; }
+    tbody tr:hover { background: #eff8ff; }
+    td:first-child, th:first-child { position: sticky; left: 0; z-index: 1; background: #fff; box-shadow: 1px 0 0 var(--line); }
+    tbody tr:nth-child(even) td:first-child { background: #fcfcfd; }
+    tbody tr:hover td:first-child { background: #eff8ff; }
+    th:first-child { background: #f8fafc; z-index: 3; }
+    .star-btn { cursor: pointer; font-size: 19px; color: #d0d5dd; background: none; border: none; margin-right: 6px; vertical-align: middle; padding: 0; }
+    .star-btn.starred { color: #fdb022; text-shadow: 0 1px 2px rgba(253,176,34,.5); }
+    .sub-line { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .badge-positive { color: var(--red); font-weight: 700; }
+    .badge-negative { color: var(--green); font-weight: 700; }
+    .fair-positive { color: var(--red); }
+    .fair-negative { color: var(--green); }
+    .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .pill-up { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-soft); }
+    .pill-up-strong { background: var(--red); color: #fff; border: 1px solid var(--red); }
+    .pill-down { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-soft); }
+    .pill-down-strong { background: var(--green); color: #fff; border: 1px solid var(--green); }
+    .pill-flat { background: #f2f4f7; color: #667085; border: 1px solid #eaecf0; }
+    .badge-conf-高 { background: var(--green-soft); color: #05603a; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+    .badge-conf-中 { background: var(--amber-soft); color: #93370d; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+    .badge-conf-低 { background: var(--red-soft); color: #912018; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+    .tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; white-space: nowrap; border: 1px solid transparent; }
+    .tag-bull { background: var(--red-bg); color: var(--red); border-color: var(--red-soft); }
+    .tag-bull-strong { background: var(--red); color: #fff; }
+    .tag-bear { background: var(--green-bg); color: var(--green); border-color: var(--green-soft); }
+    .tag-bear-strong { background: var(--green); color: #fff; }
+    .tag-neutral { background: #f2f4f7; color: #475467; border-color: #eaecf0; }
+    .tag-warn { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-soft); }
+    .tag-combo-buy { background: var(--red); color: #fff; box-shadow: 0 2px 6px rgba(217,45,32,.35); }
+    .tag-combo-up { background: var(--red-soft); color: #912018; }
+    .tag-combo-down { background: var(--green-soft); color: #05603a; }
+    .tag-combo-warn { background: var(--amber-soft); color: #93370d; }
+    .tag-combo-info { background: var(--blue-bg); color: var(--blue); border-color: #d1e9ff; }
+    .sector-chip { display: inline-block; padding: 2px 9px; border-radius: 999px; background: #eef4ff; color: #3538cd; font-size: 12.5px; font-weight: 600; }
+    .models-text { color: var(--muted); font-size: 12.5px; }
+    .rsi-hot { color: var(--amber); font-weight: 700; }
+    .rsi-cold { color: var(--blue); font-weight: 700; }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: #fff; border-radius: 12px; max-width: 780px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+    .modal { background: #fff; border-radius: 16px; max-width: 780px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .modal-close { background: none; border: none; font-size: 24px; cursor: pointer; color: #718096; }
+    .modal-close { background: #f2f4f7; border: none; border-radius: 999px; width: 34px; height: 34px; font-size: 20px; cursor: pointer; color: #475467; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0 14px; }
-    .metric-card { background: #f7fafc; border-radius: 8px; padding: 10px 12px; }
-    .metric-card .k { font-size: 12px; color: #718096; }
+    .metric-card { background: #f8fafc; border: 1px solid var(--line); border-left: 4px solid #84adff; border-radius: 10px; padding: 10px 12px; }
+    .metric-card .k { font-size: 12px; color: var(--muted); }
     .metric-card .v { font-size: 15px; font-weight: 700; margin-top: 2px; }
     .chart-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; font-weight: 600; padding: 6px 8px; background: #f8fafc; border: 1px solid #e2e8f0; border-bottom: none; border-radius: 8px 8px 0 0; }
     #tv-chart { width: 100%; height: 340px; border: 1px solid #e2e8f0; border-radius: 0 0 8px 8px; background: #fff; position: relative; }
-    .chart-empty { padding: 140px 20px; text-align: center; color: #718096; font-size: 14px; }
-    .cost-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #e2e8f0; margin-top: 14px; }
+    .chart-empty { padding: 140px 20px; text-align: center; color: var(--muted); font-size: 14px; }
+    .cost-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; background: #f8fafc; padding: 14px; border-radius: 10px; border: 1px solid #e2e8f0; margin-top: 14px; }
     .cost-form label { display: flex; flex-direction: column; font-size: 13px; color: #4a5568; gap: 4px; }
-    .cost-form input { padding: 7px 10px; border: 1px solid #cbd5e0; border-radius: 6px; width: 140px; font-size: 14px; }
-    .btn-primary { background: #3182ce; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 14px; }
-    .btn-danger { background: #fff; color: #c53030; border: 1px solid #feb2b2; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; }
-    .footer { text-align: center; margin-top: 24px; font-size: 13px; color: #a0aec0; }
+    .cost-form input { padding: 7px 10px; border: 1px solid #cbd5e0; border-radius: 8px; width: 140px; font-size: 14px; }
+    .btn-primary { background: #3182ce; color: #fff; border: none; padding: 8px 14px; border-radius: 999px; cursor: pointer; font-size: 14px; font-weight: 600; }
+    .btn-danger { background: #fff; color: #c53030; border: 1px solid #feb2b2; padding: 8px 12px; border-radius: 999px; cursor: pointer; font-size: 14px; }
+    .footer { text-align: center; margin-top: 24px; font-size: 13px; color: #98a2b3; }
+    @media (max-width: 640px) {
+      body { padding: 8px; font-size: 14px; }
+      .container { padding: 14px 10px; border-radius: 12px; }
+      h1 { font-size: 21px; }
+      .search-box, .search-box input { width: 100%; }
+      th, td { padding: 10px 10px; font-size: 13.5px; }
+      .filters button { padding: 7px 12px; font-size: 14px; }
+    }
   </style>
 </head>
 <body>
@@ -100,6 +135,7 @@
       </div>
     </div>
 
+    <div class="legend"><span><span class="tag tag-bull-strong">黃金交叉</span> <span class="tag tag-bull">多頭排列</span> 偏多</span><span><span class="tag tag-bear-strong">死亡交叉</span> <span class="tag tag-bear">空頭排列</span> 偏空</span><span><span class="tag tag-warn">過熱警戒</span> 注意</span><span>紅漲綠跌（台股慣例）</span></div>
     <div class="table-responsive">
       <table>
         <thead>
@@ -319,10 +355,22 @@
           pnlHtml = `<div class="sub-line">均價 ${prefix}${formatNumber(holding.cost)} · <span class="${cls}">${pct > 0 ? '+' : ''}${pct.toFixed(2)}%</span></div>`;
         }
 
-        const score = Number(item.tech_score ?? 0);
-        const techClass = score > 0 ? 'tag-bull' : (score < 0 ? 'tag-bear' : 'tag-neutral');
+        const tech = item.tech_signal || '-';
+        const techClass = tech.includes('黃金交叉') ? 'tag-bull-strong'
+          : tech.includes('多頭') ? 'tag-bull'
+          : tech.includes('死亡交叉') ? 'tag-bear-strong'
+          : tech.includes('空頭') ? 'tag-bear'
+          : 'tag-neutral';
         const combo = item.combo_signal || '中性觀察';
-        const comboClass = combo.includes('買點') || combo.includes('偏多') ? 'tag-combo-buy' : 'tag-neutral';
+        const comboClass = combo.includes('買點') ? 'tag-combo-buy'
+          : combo.includes('警戒') || combo.includes('過熱') ? 'tag-combo-warn'
+          : combo.includes('偏多') || combo.includes('買') ? 'tag-combo-up'
+          : combo.includes('偏空') || combo.includes('賣') || combo.includes('偏高') ? 'tag-combo-down'
+          : 'tag-neutral';
+        const upsidePill = upside >= 20 ? 'pill pill-up-strong' : upside > 0 ? 'pill pill-up' : upside <= -20 ? 'pill pill-down-strong' : upside < 0 ? 'pill pill-down' : 'pill pill-flat';
+        const rsi = Number(item.rsi14);
+        const rsiCls = rsi >= 70 ? 'rsi-hot' : (rsi > 0 && rsi <= 30 ? 'rsi-cold' : '');
+        const rsiNote = rsi >= 70 ? ' 過熱' : (rsi > 0 && rsi <= 30 ? ' 超賣' : '');
 
         return `
           <tr onclick="openModal('${item.symbol}')">
@@ -332,11 +380,11 @@
             </td>
             <td><strong>${prefix}${formatNumber(item.current_price)}</strong>${pnlHtml}</td>
             <td class="${upside > 0 ? 'fair-positive' : (upside < 0 ? 'fair-negative' : '')}">${prefix}${formatNumber(item.fair_value)}</td>
-            <td class="${upsideClass}">${upside > 0 ? '+' : ''}${upside.toFixed(2)}%</td>
-            <td><span class="tag ${techClass}">${item.tech_signal || '-'}</span><div class="sub-line">RSI ${item.rsi14 ?? '-'}</div></td>
+            <td><span class="${upsidePill}">${upside > 0 ? '+' : ''}${upside.toFixed(2)}%</span></td>
+            <td><span class="tag ${techClass}">${tech}</span><div class="sub-line">RSI <span class="${rsiCls}">${item.rsi14 ?? '-'}${rsiNote}</span></div></td>
             <td><span class="tag ${comboClass}">${combo}</span></td>
-            <td>${item.sector || '-'}</td>
-            <td>${item.models_used || '-'}</td>
+            <td><span class="sector-chip">${item.sector || '-'}</span></td>
+            <td class="models-text">${item.models_used || '-'}</td>
             <td><span class="badge-conf-${item.confidence || '低'}">${item.confidence || '-'}</span></td>
           </tr>
         `;
@@ -352,8 +400,8 @@
       document.getElementById('modal-metrics').innerHTML = `
         <div class="metric-card"><div class="k">MA20 / MA60</div><div class="v">${item.ma20 ?? '-'} / ${item.ma60 ?? '-'}</div></div>
         <div class="metric-card"><div class="k">MA240 (年線)</div><div class="v" style="color:#805ad5;">${item.ma240 ?? '-'}</div></div>
-        <div class="metric-card"><div class="k">季線乖離率</div><div class="v">${item.bias60 != null ? `${item.bias60 > 0 ? '+' : ''}${item.bias60}%` : '-'}</div></div>
-        <div class="metric-card"><div class="k">RSI / KD</div><div class="v">${item.rsi14 ?? '-'} (${item.kd_k ?? '-'}/${item.kd_d ?? '-'})</div></div>
+        <div class="metric-card"><div class="k">季線乖離率</div><div class="v" style="color:${item.bias60 >= 15 ? '#b54708' : item.bias60 <= -15 ? '#175cd3' : item.bias60 > 0 ? '#d92d20' : item.bias60 < 0 ? '#067647' : 'inherit'};">${item.bias60 != null ? `${item.bias60 > 0 ? '+' : ''}${item.bias60}%` : '-'}</div></div>
+        <div class="metric-card"><div class="k">RSI / KD</div><div class="v" style="color:${item.rsi14 >= 70 ? '#b54708' : item.rsi14 <= 30 ? '#175cd3' : 'inherit'};">${item.rsi14 ?? '-'} (${item.kd_k ?? '-'}/${item.kd_d ?? '-'})</div></div>
       `;
       const h = portfolioMap[symbol] || {};
       document.getElementById('cost-input').value = h.cost ?? '';
